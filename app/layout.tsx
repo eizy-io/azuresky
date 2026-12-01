@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { SitePreloader } from "@/components/ui/site-preloader";
 import statusStyles from "@/components/ui/page-status.module.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Corporate Landing Page | Simplifiera AB",
+  title: "Azure Sky Developers | Project Consultancy & Development",
   description:
-    "Explore Simplifiera AB, its work, partnerships, career opportunities, and news.",
+    "Azure Sky Developers provides integrated project consultancy, architecture, engineering, and execution support from feasibility through handover.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <a className={statusStyles.skipLink} href="#main-content">
           Skip to content
         </a>
+        <SitePreloader />
         {children}
       </body>
     </html>

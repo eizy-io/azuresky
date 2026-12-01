@@ -7,7 +7,7 @@ export default function GlobalError({ retry }: PageErrorProps) {
   return (
     <html lang="en">
       <body className={styles.errorDocument}>
-        <title>Page unavailable | Simplifiera AB</title>
+        <title>Page unavailable | Azure Sky Developers</title>
         <PageError retry={retry} />
       </body>
     </html>

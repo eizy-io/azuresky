@@ -163,7 +163,7 @@
 
 @media (min-width: 1440px) {
   .copy {
-    padding-inline: 20% 15%;
+    padding-inline: 20% 5%;
   }
 }
 
@@ -219,11 +219,26 @@
   }
 
   .copy {
-    padding: 0 5% 12px;
+    padding: 4px 5% 12px;
+  }
+
+  .copy h2 {
+    font-size: clamp(1.375rem, 6.5vw, 1.75rem);
   }
 
   .media {
     padding: 1svh 5% 5%;
+  }
+}
+
+@media (scripting: none) {
+  .carousel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .controls {
+    display: none;
   }
 }
 

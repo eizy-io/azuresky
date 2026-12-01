@@ -19,19 +19,23 @@ export interface HeroSlide {
 export interface LandingContent {
   navigation: {
     logo: LandingImage;
-    url: string;
+    brand: string;
     links: readonly NavigationLink[];
   };
   hero: {
     headline: readonly string[];
+    tagline: string;
     background: LandingImage;
+    mobileBackground: LandingImage;
     slides: readonly [HeroSlide, ...HeroSlide[]];
   };
-  energy: {
-    lead: string;
+  company: {
     heading: string;
-    note: string;
+    subheading: string;
+    overview: string;
+    bridge: string;
     paragraphs: readonly string[];
+    mission: string;
     image: LandingImage;
     gallery: readonly [LandingImage, LandingImage];
   };

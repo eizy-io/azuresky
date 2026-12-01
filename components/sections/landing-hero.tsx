@@ -1,26 +1,33 @@
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import { HeroCarousel } from "@/components/ui/hero-carousel";
 import type { LandingContent } from "@/types/landing";
 import styles from "./landing-hero.module.css";
 
 export function LandingHero({ content }: { content: LandingContent["hero"] }) {
+  const { props: mobile } = getImageProps({ ...content.mobileBackground, sizes: "100vw" });
+
   return (
     <section id="home" className={styles.hero} aria-labelledby="landing-title">
-      <Image
-        {...content.background}
-        alt={content.background.alt}
-        className={styles.background}
-        sizes="(max-width: 479px) 100vw, (orientation: landscape) 100vw, 130vw"
-        preload
-      />
+      <picture className={styles.picture}>
+        <source media="(max-width: 479px)" srcSet={mobile.srcSet} sizes={mobile.sizes} />
+        <Image
+          {...content.background}
+          alt={content.background.alt}
+          className={styles.background}
+          sizes="100vw"
+          fetchPriority="high"
+          loading="eager"
+        />
+      </picture>
       <span id="header-transition-point" aria-hidden="true" className={styles.headerTransitionPoint} />
       <div className={styles.content}>
         <div className={styles.titleArea}>
           <h1 id="landing-title" className={styles.title}>
             {content.headline.map((line) => (
-              <span className={styles.titleLine} key={line}>{line}</span>
+              <span className={styles.titleLine} key={line}>{line} </span>
             ))}
           </h1>
+          <p className={styles.tagline}>{content.tagline}</p>
         </div>
         <HeroCarousel slides={content.slides} />
       </div>

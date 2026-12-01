@@ -1,5 +1,4 @@
-.problem {
-  min-height: 100vh;
+.section {
   margin-block: 5%;
 }
 
@@ -19,26 +18,48 @@
 
 .title {
   color: var(--ink);
-  font-size: 3em;
+  font-size: clamp(2rem, 3.6vw, 3rem);
   font-weight: 400;
   line-height: 1.2;
-  text-indent: 140px;
+  text-indent: clamp(50px, 9vw, 140px);
 }
 
-.note {
-  color: #656565;
+.intro,
+.overview {
+  max-width: 68ch;
+}
+
+.intro {
+  margin-top: 1rem;
+  color: var(--ink);
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+
+.overview {
+  margin-top: .75rem;
 }
 
 .details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 20%;
+  gap: 1.25rem 1rem;
+  margin-top: clamp(2rem, 6vw, 6rem);
   padding-left: 10%;
 }
 
+.copy p {
+  line-height: 1.55;
+}
+
+.bridge {
+  margin: 2rem 0 0 10%;
+  color: var(--ink);
+  font-weight: 600;
+}
+
 .action {
-  margin: 10% 0 0 10%;
+  margin: 1.25rem 0 0 10%;
   padding: 15px 30px;
   border: 1px solid var(--ink);
   border-radius: 4px;
@@ -56,21 +77,24 @@
 }
 
 .photo {
+  display: grid;
+  min-height: 0;
   padding: 5%;
 }
 
 .photo img {
   display: block;
   width: 100%;
-  height: auto;
-  max-height: 90vh;
+  height: min(90svh, 68vw);
+  align-self: center;
   border-radius: 4px;
   object-fit: cover;
 }
 
 .gallery {
   position: relative;
-  height: 80vh;
+  min-height: clamp(420px, 70svh, 760px);
+  margin-block: clamp(36px, 7vw, 116px);
 }
 
 .gallery img {
@@ -78,7 +102,7 @@
   left: 10%;
   width: 40%;
   height: auto;
-  max-height: 30vh;
+  max-height: 30svh;
   object-fit: cover;
 }
 
@@ -103,12 +127,9 @@
     padding-left: 0;
   }
 
-  .action {
+  .action,
+  .bridge {
     margin-left: 0;
-  }
-
-  .title {
-    text-indent: 120px;
   }
 }
 
@@ -120,14 +141,24 @@
   .copy {
     padding-inline: 5%;
   }
+
+  .photo img {
+    height: min(112vw, 72svh);
+  }
+
+  .gallery {
+    min-height: clamp(260px, 56vw, 400px);
+  }
+
+  .gallery img {
+    left: 5%;
+    width: 65%;
+    height: auto;
+    max-height: 57%;
+  }
 }
 
 @media (max-width: 479px) {
-  .title {
-    font-size: clamp(32px, 10.75vw, 42px);
-    text-indent: 50px;
-  }
-
   .details {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -142,11 +173,21 @@
     .gallery img {
       animation: float-photo linear both;
       animation-timeline: view();
-      --photo-travel: -100px;
+      --photo-travel: -50px;
     }
 
     .gallery img:last-child {
-      --photo-travel: -200px;
+      --photo-travel: -100px;
+    }
+
+    @media (min-width: 768px) {
+      .gallery img {
+        --photo-travel: -100px;
+      }
+
+      .gallery img:last-child {
+        --photo-travel: -180px;
+      }
     }
 
     @keyframes float-photo {

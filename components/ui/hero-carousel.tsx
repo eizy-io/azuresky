@@ -62,7 +62,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
       className={styles.carousel}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Featured stories"
+      aria-label="Featured services and project approach"
       onKeyDown={handleKeyDown}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}

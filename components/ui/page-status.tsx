@@ -1,49 +1,5 @@
 import styles from "./page-status.module.css";
 
-export function LandingPageSkeleton() {
-  return (
-    <main className={styles.skeleton} id="main-content" tabIndex={-1}>
-      <p className={styles.visuallyHidden} role="status">
-        Loading page…
-      </p>
-      <div aria-hidden="true">
-        <div className={styles.skeletonHeader}>
-          <span className={styles.skeletonBrand} />
-          <div className={styles.skeletonNav}>
-            <span />
-            <span />
-            <span />
-          </div>
-        </div>
-        <div className={styles.skeletonTitle}>
-          <span />
-          <span />
-          <span />
-        </div>
-        <div className={styles.skeletonCarousel}>
-          <div className={styles.skeletonControls}>
-            <div>
-              <span />
-            </div>
-            <div>
-              <span />
-            </div>
-          </div>
-          <div className={styles.skeletonCard}>
-            <div className={styles.skeletonCopy}>
-              <span />
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className={styles.skeletonImage} />
-          </div>
-        </div>
-      </div>
-    </main>
-  );
-}
-
 export interface PageErrorProps {
   retry: () => void;
 }

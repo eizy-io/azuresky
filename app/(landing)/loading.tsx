@@ -1,1 +1,1 @@
-export { LandingPageSkeleton as default } from "@/components/ui/page-status";
+export { PagePreloader as default } from "@/components/ui/page-preloader";

@@ -32,8 +32,9 @@ export function SiteHeader({ content }: { content: LandingContent["navigation"] 
   return (
     <header className={styles.header} data-on-hero={onHero}>
       <div className={styles.inner}>
-        <a className={styles.brand} href={content.url}>
-          <Image src={content.logo.src} alt={content.logo.alt} width={72} height={60} loading="eager" />
+        <a className={styles.brand} href="#home" aria-label={content.brand + " home"}>
+          <Image {...content.logo} alt="" sizes="25px" loading="eager" />
+          <span className={styles.brandName}>{content.brand}</span>
         </a>
         <nav aria-label="Main navigation" className={styles.desktopNav}>
           {content.links.map(({ label, href }) => <a key={href} href={href}>{label}</a>)}

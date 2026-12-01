@@ -1,75 +1,86 @@
 import type { LandingContent, LandingImage } from "@/types/landing";
 
-export const creatorProfileUrl = "https://webflow.com/@simplifiera";
-
-const stockholm: LandingImage = {
-  src: "/media/architecture-feature.webp",
-  alt: "Stockholm rooftops beneath a pink sky with a flock of birds",
-  width: 1467,
-  height: 2200,
+const campus: LandingImage = {
+  src: "/media/azure-campus.webp",
+  alt: "Concept image of a landscaped campus courtyard with a sandstone and glass facade",
+  width: 1024,
+  height: 1536,
 };
 
-const construction: LandingImage = {
-  src: "/media/construction-feature.webp",
-  alt: "A glass office building reflecting its surroundings",
-  width: 1900,
-  height: 1322,
+const infrastructure: LandingImage = {
+  src: "/media/azure-infrastructure.webp",
+  alt: "Concept image of a technology campus beside road infrastructure at dusk",
+  width: 1536,
+  height: 1024,
 };
 
-const sampleParagraph =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique. Duis cursus, mi quis viverra ornare, eros dolor interdum nulla, ut commodo diam libero vitae erat. Aenean faucibus nibh et justo cursus id rutrum lorem imperdiet. Nunc ut sem vitae risus tristique posuere.";
+const studio: LandingImage = {
+  src: "/media/azure-studio.webp",
+  alt: "An architectural scale model and drawings on a planning table",
+  width: 1536,
+  height: 1024,
+};
 
 const landingContent: LandingContent = {
   navigation: {
     logo: {
-      src: "/media/partner-simplifiera.webp",
-      alt: "Simplifiera",
-      width: 720,
-      height: 600,
+      src: "/media/azure-sky-mark.png",
+      alt: "",
+      width: 98,
+      height: 200,
     },
-    url: creatorProfileUrl,
+    brand: "Azure Sky Developers",
     links: [
       { label: "Home", href: "#home" },
       { label: "About", href: "#about" },
-      { label: "Contact", href: creatorProfileUrl },
+      { label: "Services", href: "#services" },
+      { label: "Process", href: "#process" },
+      { label: "Contact", href: "#contact" },
     ],
   },
   hero: {
-    headline: ["This site is made", "and developed by", "Simplifiera AB"],
+    headline: ["Complete Project", "Consultancy &", "Development Solutions"],
+    tagline: "From Vision to Execution. One Partner for Every Stage.",
     background: {
-      src: "/media/architecture-editorial.webp",
-      alt: "Stockholm’s waterfront and church spire at dusk",
-      width: 1533,
-      height: 2300,
+      src: "/media/azure-hero.webp",
+      alt: "Concept image of a waterfront business district and an illuminated tower at blue hour",
+      width: 1536,
+      height: 1024,
+    },
+    mobileBackground: {
+      src: "/media/azure-hero-mobile.webp",
+      alt: "Concept image of an illuminated waterfront office tower at dusk",
+      width: 596,
+      height: 1024,
     },
     slides: [
       {
-        title: "Simplifiera: The modern choice for the web.",
-        image: stockholm,
+        title: "Your Complete Partner for Projects, Infrastructure, Architecture & Development.",
+        image: campus,
         href: "#about",
       },
       {
-        title: "This is a cool title about the blog or info thing.",
-        image: construction,
-        href: "#news",
+        title: "One coordinated team. One integrated project strategy.",
+        image: infrastructure,
+        href: "#process",
       },
     ],
   },
-  energy: {
-    lead: "HVAC* systems are responsible",
-    heading: "for almost 50% of buildings' energy consumption, 35% of which is usually wasted.",
-    note: "*ventilation, other stuff, simplifiera",
-    paragraphs: [sampleParagraph, sampleParagraph],
-    image: stockholm,
-    gallery: [
-      construction,
-      {
-        src: "/media/construction-detail.webp",
-        alt: "A brick and glass building in the afternoon sun",
-        width: 1440,
-        height: 960,
-      },
+  company: {
+    heading: "We Build More Than Projects. We Build Possibilities.",
+    subheading: "We transform complex ideas into structured, feasible and executable projects.",
+    overview:
+      "We are a multidisciplinary project consultancy and development organisation providing integrated professional services across infrastructure, real estate, construction, architecture, engineering, legal coordination, project management, investment advisory and government liaison.",
+    bridge: "One destination for every project requirement.",
+    paragraphs: [
+      "Our approach brings together technical experts, architects, engineers, legal professionals, financial consultants, project managers and implementation partners under one coordinated platform.",
+      "Whether it is a real estate development, tourism destination, industrial facility, AI data centre, commercial complex, institutional campus or large infrastructure development, we provide end-to-end support throughout the project lifecycle.",
+      "From initial concepts and feasibility studies to legal documentation, government approvals, architectural design, investment planning and construction execution, we provide integrated solutions for complex developments.",
     ],
+    mission:
+      "To simplify complex developments through professional planning, multidisciplinary expertise, strategic partnerships and efficient execution.",
+    image: campus,
+    gallery: [studio, infrastructure],
   },
 };
 
