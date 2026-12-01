@@ -30,10 +30,9 @@ export function AzureServices({ content }: { readonly content: AzureServicesCont
       <section className={styles.directory} id="services" aria-labelledby="services-title">
         <h2 className={styles.title} id="services-title" data-motion-reveal>Our Services</h2>
         <div className={styles.entries}>
-          {content.services.map(({ id, index, title, scope, note }) => (
+          {content.services.map(({ id, title, scope, note }) => (
             <details className={styles.service} key={id} data-motion-disclosure>
               <summary className={styles.summary}>
-                <span className={styles.index} aria-hidden="true">{index}</span>
                 <span>{title}</span>
                 <span className={styles.icon} aria-hidden="true" />
               </summary>

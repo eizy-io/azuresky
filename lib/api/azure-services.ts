@@ -40,7 +40,6 @@ const azureServices: AzureServicesContent = {
   services: [
     {
       id: "project-consultancy",
-      index: "A",
       title: "Project Consultancy & Development",
       scope: [
         "Project concept development and strategic planning",
@@ -60,7 +59,6 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "legal-coordination",
-      index: "B",
       title: "Legal Consultancy & Documentation Coordination",
       scope: [
         "Land title verification coordination",
@@ -84,7 +82,6 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "architecture-design",
-      index: "C",
       title: "Architecture & Design",
       scope: [
         "Architectural concept and master planning",
@@ -107,7 +104,6 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "technical-consultancy",
-      index: "D",
       title: "Engineering & Technical Consultancy",
       scope: [
         "Civil engineering consultancy",
@@ -131,7 +127,6 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "government-approvals",
-      index: "E",
       title: "Government Approvals & Permissions",
       scope: [
         "Land-use conversion coordination",
@@ -155,7 +150,6 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "project-management",
-      index: "F",
       title: "Project Management & Execution",
       scope: [
         "End-to-end project management",
@@ -179,7 +173,6 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "construction-infrastructure",
-      index: "G",
       title: "Construction & Infrastructure",
       scope: [
         "Residential building construction",
@@ -201,7 +194,6 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "investment-structuring",
-      index: "H",
       title: "Financial Consultancy & Investment Structuring",
       scope: [
         "Project financial modelling",
@@ -223,7 +215,6 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "institutional-projects",
-      index: "I",
       title: "Tender, Government & Institutional Projects",
       scope: [
         "Government project identification",
@@ -242,7 +233,6 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "project-documentation",
-      index: "J",
       title: "Documentation & Back-Office Project Support",
       scope: [
         "Complete project documentation",
@@ -266,7 +256,6 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "specialised-consultancy",
-      index: "K",
       title: "Specialised Sector Consultancy",
       scope: [
         "AI infrastructure and data centres",

@@ -33,6 +33,19 @@ html {
   scroll-padding-top: 60px;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    /* ScrollTrigger can restore scroll behavior inline after a refresh. */
+    scroll-behavior: auto !important;
+  }
+}
+
 body {
   min-width: 0;
   min-height: 100vh;

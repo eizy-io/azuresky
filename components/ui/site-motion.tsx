@@ -18,7 +18,8 @@ export function WheelScroll() {
 
       lenis ??= new Lenis({
         autoRaf: true,
-        lerp: 0.16,
+        lerp: 0.10,
+        wheelMultiplier: 0.8,
         syncTouch: false,
         stopInertiaOnNavigate: true,
       });

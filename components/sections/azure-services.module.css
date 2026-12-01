@@ -94,6 +94,8 @@
 }
 
 .entries {
+  --row-padding: clamp(.625rem, 1.3vw, 1.25rem);
+
   min-width: 0;
   border-top: 1px solid #d3d3d3;
 }
@@ -104,11 +106,11 @@
 
 .summary {
   display: grid;
-  grid-template-columns: clamp(1.25rem, 4vw, 3rem) minmax(0, 1fr) 1.25rem;
+  grid-template-columns: minmax(0, 1fr) 1.25rem;
   align-items: center;
   gap: clamp(.75rem, 2.1vw, 2rem);
   min-height: clamp(3.85rem, 5.8vw, 5rem);
-  padding: .75rem .75rem .75rem .25rem;
+  padding: .75rem var(--row-padding);
   font-size: clamp(1rem, 1.65vw, 1.5rem);
   font-weight: 400;
   line-height: 1.25;
@@ -122,12 +124,6 @@
 
 .summary:is(:hover, :focus-visible) {
   background-color: #ececec;
-}
-
-.index {
-  color: #575757;
-  font-size: .8rem;
-  line-height: 1;
 }
 
 .icon {
@@ -155,7 +151,7 @@
 
 .scope {
   scroll-margin-top: clamp(4.75rem, 6.25vw, 6rem);
-  padding: .125rem 1rem 1.75rem calc(.25rem + clamp(1.25rem, 4vw, 3rem) + clamp(.75rem, 2.1vw, 2rem));
+  padding: .125rem var(--row-padding) 1.75rem;
   color: #393939;
   font-size: clamp(.875rem, 1.2vw, 1rem);
   line-height: 1.55;
