@@ -66,9 +66,11 @@
   justify-content: space-between;
   gap: clamp(1rem, 3vw, 2.25rem);
   margin-block-start: clamp(2.125rem, 5vw, 5rem);
-  padding-block: clamp(1.25rem, 3vw, 2.375rem);
-  border-block: 1px solid #4e5a63;
+  padding: clamp(1.25rem, 3vw, 2.375rem) clamp(.75rem, 2.5vw, 2.375rem);
+  border: 1px solid #8093a1;
+  border-radius: 4px;
   color: var(--paper);
+  background: #192b39;
   font-size: clamp(2.25rem, 7.5vw, 6.5rem);
   font-weight: 300;
   letter-spacing: -0.038em;
@@ -167,8 +169,9 @@
   text-underline-offset: 0.25em;
 }
 
-.start:is(:hover, :focus-visible) {
+.start:is(:hover, :active, :focus-visible) {
   color: var(--accent);
+  background: #243748;
 }
 
 @media (max-width: 680px) {
@@ -184,6 +187,10 @@
 }
 
 @media (max-width: 479px) {
+  .start {
+    font-size: clamp(1.5rem, 8vw, 2.25rem);
+  }
+
   .brand img {
     width: 24px;
   }

@@ -1,7 +1,5 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
-import "lenis/dist/lenis.css";
 
 const motionSelectors = [
   "[data-motion-reveal]",
@@ -49,7 +47,7 @@ function parallaxOnScroll(viewport: HTMLElement) {
       trigger: viewport,
       start: "clamp(top bottom)",
       end: "clamp(bottom top)",
-      scrub: 0.3,
+      scrub: true,
     },
   });
 }
@@ -87,7 +85,7 @@ function uncoverFooter(footer: HTMLElement) {
       trigger: footer,
       start: "clamp(top bottom)",
       end: "clamp(top 38%)",
-      scrub: 0.38,
+      scrub: true,
     },
   });
 }
@@ -111,26 +109,11 @@ function containsMotionTarget(node: Node) {
   return node instanceof Element && (node.matches(motionSelectors) || Boolean(node.querySelector(motionSelectors)));
 }
 
-export function startSiteMotion() {
+export function startScrollEffects() {
   gsap.registerPlugin(ScrollTrigger);
 
-  const lenis = new Lenis({
-    autoRaf: false,
-    autoResize: false,
-    lerp: 0.105,
-    syncTouch: false,
-    stopInertiaOnNavigate: true,
-  });
   const motion = new Map<HTMLElement, gsap.Context>();
   let frame = 0;
-
-  const advanceScroll = (time: number) => lenis.raf(time * 1000);
-  const cancelInertiaForFragment = (event: MouseEvent) => {
-    if (event.target instanceof Element && event.target.closest('a[href^="#"]') && lenis.isScrolling === "smooth") {
-      lenis.stop();
-      lenis.start();
-    }
-  };
 
   const refresh = () => {
     frame = 0;
@@ -148,8 +131,7 @@ export function startSiteMotion() {
       }
     }
 
-    lenis.resize();
-    ScrollTrigger.refresh();
+    ScrollTrigger.refresh(true);
   };
 
   const scheduleRefresh = () => {
@@ -164,10 +146,6 @@ export function startSiteMotion() {
   });
   const layout = new ResizeObserver(scheduleRefresh);
 
-  lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add(advanceScroll);
-  gsap.ticker.lagSmoothing(0);
-  document.addEventListener("click", cancelInertiaForFragment, true);
   changes.observe(document.body, { childList: true, subtree: true });
   layout.observe(document.body);
   scheduleRefresh();
@@ -176,10 +154,6 @@ export function startSiteMotion() {
     if (frame) window.cancelAnimationFrame(frame);
     layout.disconnect();
     changes.disconnect();
-    document.removeEventListener("click", cancelInertiaForFragment, true);
     motion.forEach((context) => context.revert());
-    gsap.ticker.remove(advanceScroll);
-    gsap.ticker.lagSmoothing(500, 33);
-    lenis.destroy();
   };
 }

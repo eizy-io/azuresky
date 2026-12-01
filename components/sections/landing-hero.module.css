@@ -87,27 +87,37 @@
   margin-top: clamp(.95rem, 3svh, 1.65rem);
 }
 
-.cta,
-.secondaryAction {
+.actionButton {
   display: inline-flex;
-  min-height: 44px;
+  min-block-size: 44px;
+  max-inline-size: 100%;
   align-items: center;
   justify-content: center;
+  gap: .75rem;
+  padding: .55rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
   font-size: .875rem;
   font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
   text-decoration: none;
 }
 
-.cta {
-  gap: .9rem;
-  padding-inline: 1rem;
-  border: 1px solid var(--accent);
-  border-radius: 4px;
+.primaryAction {
+  border-color: var(--accent);
   color: #101820;
   background: var(--accent);
 }
 
-.ctaArrow {
+.secondaryAction {
+  border-color: var(--paper);
+  color: var(--paper);
+  background: #14232f;
+}
+
+.actionArrow {
+  flex: none;
   width: .6rem;
   height: .6rem;
   border-top: 1px solid currentColor;
@@ -115,23 +125,17 @@
   transform: rotate(45deg);
 }
 
-.cta:hover {
-  color: #fff;
+.primaryAction:is(:hover, :active) {
+  color: var(--paper);
   background: #14232f;
 }
 
-.secondaryAction {
-  color: #fff;
-  text-decoration: underline;
-  text-underline-offset: .32em;
+.secondaryAction:is(:hover, :active) {
+  color: #14232f;
+  background: var(--paper);
 }
 
-.secondaryAction:hover {
-  color: var(--accent);
-}
-
-.cta:focus-visible,
-.secondaryAction:focus-visible {
+.actionButton:focus-visible {
   outline-color: var(--paper);
 }
 
@@ -152,15 +156,15 @@
     animation: reveal-actions .75s var(--motion-ease) .25s both;
   }
 
-  .cta {
+  .actionButton {
     transition: color .25s, background-color .25s;
   }
 
-  .ctaArrow {
+  .actionArrow {
     transition: transform .3s var(--motion-ease);
   }
 
-  .cta:hover .ctaArrow {
+  .actionButton:hover .actionArrow {
     transform: translateX(3px) rotate(45deg);
   }
 
@@ -226,12 +230,27 @@
   }
 
   .actions {
-    gap: .4rem .9rem;
+    gap: .5rem .75rem;
+  }
+
+  .actionButton {
+    gap: .6rem;
+    padding-inline: .75rem;
   }
 
   .title {
     font-size: clamp(1.375rem, 7.45vw, 2.1875rem);
     line-height: 1.1;
+  }
+}
+
+@media (max-width: 350px) {
+  .actions {
+    inline-size: 100%;
+  }
+
+  .actionButton {
+    flex-basis: 100%;
   }
 }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { WheelScroll } from "@/components/ui/site-motion";
 import { SitePreloader } from "@/components/ui/site-preloader";
 import statusStyles from "@/components/ui/page-status.module.css";
 import "./globals.css";
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <a className={statusStyles.skipLink} href="#main-content">
           Skip to content
         </a>
+        <WheelScroll />
         <SitePreloader />
         {children}
       </body>

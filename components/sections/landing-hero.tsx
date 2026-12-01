@@ -31,11 +31,14 @@ export function LandingHero({ content }: { content: LandingContent["hero"] }) {
           </h1>
           <p className={styles.tagline}>{content.tagline}</p>
           <div className={styles.actions}>
-            <a className={styles.cta} href="#project-brief">
+            <a className={`${styles.actionButton} ${styles.primaryAction}`} href="#project-brief">
               Start a project
-              <span className={styles.ctaArrow} aria-hidden="true" />
+              <span className={styles.actionArrow} aria-hidden="true" />
             </a>
-            <a className={styles.secondaryAction} href="#services">Explore our services</a>
+            <a className={`${styles.actionButton} ${styles.secondaryAction}`} href="#services">
+              Explore our services
+              <span className={styles.actionArrow} aria-hidden="true" />
+            </a>
           </div>
         </div>
         <HeroCarousel slides={content.slides} />

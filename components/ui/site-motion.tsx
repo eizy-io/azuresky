@@ -1,15 +1,61 @@
 "use client";
 
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import { useEffect } from "react";
+
+export function WheelScroll() {
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lenis: Lenis | undefined;
+
+    function syncWheel() {
+      if (preference.matches) {
+        lenis?.destroy();
+        lenis = undefined;
+        return;
+      }
+
+      lenis ??= new Lenis({
+        autoRaf: true,
+        lerp: 0.16,
+        syncTouch: false,
+        stopInertiaOnNavigate: true,
+      });
+    }
+
+    function cancelWheelForFragment(event: MouseEvent) {
+      if (lenis?.isScrolling !== "smooth" || event.button !== 0
+        || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+      if (event.target instanceof Element && event.target.closest('a[href^="#"]')) {
+        lenis.stop();
+        lenis.start();
+      }
+    }
+
+    syncWheel();
+    document.addEventListener("click", cancelWheelForFragment, true);
+    preference.addEventListener("change", syncWheel);
+
+    return () => {
+      document.removeEventListener("click", cancelWheelForFragment, true);
+      preference.removeEventListener("change", syncWheel);
+      lenis?.destroy();
+    };
+  }, []);
+
+  return null;
+}
 
 export function SiteMotion() {
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const interaction = new AbortController();
     let ready = document.documentElement.dataset.azureReady === "true";
     let hasIntent = window.scrollY > 0 || Boolean(window.location.hash);
-    const interaction = new AbortController();
-    let request = 0;
     let stop: (() => void) | undefined;
+    let request = 0;
 
     async function syncMotion() {
       const current = ++request;
@@ -19,17 +65,17 @@ export function SiteMotion() {
       if (!ready || !hasIntent || preference.matches) return;
 
       try {
-        const { startSiteMotion } = await import("./site-motion-effects");
-        if (current === request) stop = startSiteMotion();
+        const { startScrollEffects } = await import("./site-motion-effects");
+        if (current === request) stop = startScrollEffects();
       } catch (error) {
-        console.warn("Azure Sky motion could not be initialized.", error);
+        console.warn("Azure Sky scroll effects could not be initialized.", error);
       }
     }
 
-    const handleReady = () => {
+    function handleReady() {
       ready = true;
       void syncMotion();
-    };
+    }
 
     function handleIntent() {
       hasIntent = true;
@@ -45,9 +91,9 @@ export function SiteMotion() {
       window.addEventListener("keydown", handleIntent, options);
     }
 
-    if (ready) void syncMotion();
-    else window.addEventListener("azure:ready", handleReady, { once: true });
+    if (!ready) window.addEventListener("azure:ready", handleReady, { once: true });
     preference.addEventListener("change", syncMotion);
+    void syncMotion();
 
     return () => {
       request++;

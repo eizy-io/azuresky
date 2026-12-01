@@ -71,6 +71,7 @@ export function ProjectBrief() {
           <span>Project details <span className={styles.optional}>(required)</span></span>
           <textarea
             name="description"
+            data-lenis-prevent-wheel
             rows={5}
             maxLength={4000}
             required
