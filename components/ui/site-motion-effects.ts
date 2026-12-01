@@ -17,7 +17,7 @@ function revealOnScroll(elements: HTMLElement[], context: gsap.Context) {
   );
   if (!belowViewport.length) return;
 
-  gsap.set(belowViewport, { opacity: 0.42, y: 36 });
+  gsap.set(belowViewport, { y: 36 });
   ScrollTrigger.batch(belowViewport, {
     start: "top 89%",
     interval: 0.12,
@@ -26,12 +26,11 @@ function revealOnScroll(elements: HTMLElement[], context: gsap.Context) {
     onEnter: (batch) => {
       context.add(() => {
         gsap.to(batch, {
-          opacity: 1,
           y: 0,
           duration: 0.74,
           ease: "power3.out",
           stagger: 0.085,
-          clearProps: "opacity,transform",
+          clearProps: "transform",
         });
       });
     },
@@ -63,13 +62,12 @@ function animateDisclosure(details: HTMLDetailsElement, context: gsap.Context) {
     if (!details.open) return;
 
     context.add(() => {
-      gsap.fromTo(content, { opacity: 0.42, y: 12 }, {
-        opacity: 1,
+      gsap.fromTo(content, { y: 15 }, {
         y: 0,
         duration: 0.32,
         ease: "power2.out",
         overwrite: "auto",
-        clearProps: "opacity,transform",
+        clearProps: "transform",
       });
     });
   };
@@ -82,8 +80,7 @@ function uncoverFooter(footer: HTMLElement) {
   const inner = footer.querySelector("[data-footer-inner]");
   if (!inner) return;
 
-  gsap.fromTo(inner, { opacity: 0.14, yPercent: 34 }, {
-    opacity: 1,
+  gsap.fromTo(inner, { yPercent: 40 }, {
     yPercent: 0,
     ease: "none",
     scrollTrigger: {
