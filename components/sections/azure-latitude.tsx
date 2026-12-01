@@ -1,9 +1,10 @@
 import Image, { getImageProps } from "next/image";
+import backdropStyles from "@/components/ui/forest-backdrop.module.css";
 import type { AzureLatitudeContent } from "@/types/azure-latitude";
 import styles from "./azure-latitude.module.css";
 
 const formatArea = new Intl.NumberFormat("en-IN");
-const halfWidth = "(max-width: 760px) 90vw, (max-width: 1600px) 44vw, 700px";
+const halfWidth = "(max-width: 760px) 90vw, 44vw";
 
 export function AzureLatitude({ content }: { readonly content: AzureLatitudeContent }) {
   const { title, place, overview, homes, images, plans, amenities, location } = content;
@@ -30,7 +31,7 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
         <figure data-motion-foliage>
           <div className={styles.decoratedMedia}>
             <div className={`${styles.photo} ${styles.cover}`} data-motion-parallax>
-              <Image {...images.aerial} alt={images.aerial.alt} sizes="(max-width: 1600px) 90vw, 1440px" />
+              <Image {...images.aerial} alt={images.aerial.alt} sizes="90vw" />
             </div>
             <Image
               {...images.foliage}
@@ -91,8 +92,8 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
         </section>
       </div>
 
-      <section className={styles.amenities} id="latitude-amenities" aria-labelledby="latitude-amenities-title">
-        <Image {...images.amenitiesBackdrop} alt="" className={styles.amenitiesBackdrop} sizes="100vw" />
+      <section className={`${styles.amenities} ${backdropStyles.surface}`} id="latitude-amenities" aria-labelledby="latitude-amenities-title">
+        <Image {...images.amenitiesBackdrop} alt="" className={backdropStyles.image} sizes="100vw" />
         <div className={styles.wrap}>
           <header className={styles.blockHeading} data-motion-reveal>
             <h3 id="latitude-amenities-title">Amenities</h3>

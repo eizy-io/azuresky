@@ -20,7 +20,7 @@ export function AzurePortfolio({ content }: { readonly content: AzurePortfolioCo
                   alt={image.alt}
                   width={image.width}
                   height={image.height}
-                  sizes="(min-width: 100rem) 28rem, (min-width: 48rem) 29vw, 90vw"
+                  sizes="(min-width: 48rem) 29vw, 90vw"
                   loading="lazy"
                 />
                 <figcaption className={styles.caption}>

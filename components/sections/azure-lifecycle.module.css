@@ -1,7 +1,7 @@
 .process {
   --stage-gap: clamp(15px, 2.1vw, 30px);
   --stage-offset: clamp(20px, 3vw, 44px);
-  padding: clamp(74px, 10vw, 146px) 5%;
+  padding: clamp(74px, 10vw, 146px) var(--site-gutter);
   background: #f6f6f6;
 }
 
@@ -93,7 +93,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: stretch;
   gap: clamp(1.5rem, 4vw, 3.5rem);
-  padding: clamp(68px, 10vw, 142px) 5%;
+  padding: clamp(68px, 10vw, 142px) var(--site-gutter);
   color: var(--ink);
   background: var(--paper);
 }

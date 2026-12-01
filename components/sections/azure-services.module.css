@@ -3,7 +3,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1rem, 6vw, 6rem);
-  padding: clamp(4rem, 9vw, 10rem) 5%;
+  padding: clamp(4rem, 9vw, 10rem) var(--site-gutter);
 }
 
 .expertiseCopy {
@@ -88,7 +88,7 @@
   grid-template-columns: minmax(12rem, .52fr) minmax(0, 1fr);
   align-items: start;
   gap: clamp(2rem, 7vw, 8rem);
-  padding: clamp(3.75rem, 8vw, 8rem) 5%;
+  padding: clamp(3.75rem, 8vw, 8rem) var(--site-gutter);
   background-color: #f6f6f6;
   color: var(--ink);
 }

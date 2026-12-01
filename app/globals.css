@@ -23,6 +23,8 @@
   --body-font: Sora, Arial, sans-serif;
   --label-font: Montserrat, Arial, sans-serif;
   --motion-ease: cubic-bezier(.165, .84, .44, 1);
+  --site-gutter: 5%;
+  --site-content-width: calc(100% - 2 * var(--site-gutter));
 }
 
 * {

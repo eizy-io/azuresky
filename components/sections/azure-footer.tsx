@@ -1,4 +1,5 @@
 import Image, { getImageProps } from "next/image";
+import backdropStyles from "@/components/ui/forest-backdrop.module.css";
 import type { LandingContent, LandingImage } from "@/types/landing";
 import styles from "./azure-footer.module.css";
 
@@ -7,11 +8,13 @@ export function AzureFooter({
   address,
   background,
   mobileBackground,
+  footerBackdrop,
 }: {
   readonly content: LandingContent["navigation"];
   readonly address: string;
   readonly background: LandingImage;
   readonly mobileBackground: LandingImage;
+  readonly footerBackdrop: LandingImage;
 }) {
   const { props: mobile } = getImageProps({ ...mobileBackground, alt: "", sizes: "100vw" });
 
@@ -32,7 +35,8 @@ export function AzureFooter({
         </div>
       </section>
 
-      <footer id="footer" className={styles.footer}>
+      <footer id="footer" className={`${styles.footer} ${backdropStyles.surface}`}>
+        <Image {...footerBackdrop} alt="" className={backdropStyles.image} sizes="100vw" />
         <div className={styles.inner} data-footer-inner>
           <div className={styles.details}>
             <a href="#home" className={styles.brand} aria-label={content.brand + " home"}>

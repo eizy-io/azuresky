@@ -41,6 +41,7 @@ export default function Page() {
         address={footer.address}
         background={latitude.images.exterior}
         mobileBackground={latitude.images.exteriorMobile}
+        footerBackdrop={latitude.images.amenitiesBackdrop}
       />
     </>
   );

@@ -13,7 +13,7 @@
 
 .inner {
   display: flex;
-  width: 90%;
+  width: var(--site-content-width);
   min-height: 60px;
   margin-inline: auto;
   justify-content: space-between;

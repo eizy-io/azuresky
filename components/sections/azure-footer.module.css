@@ -19,7 +19,7 @@
   isolation: isolate;
   overflow: hidden;
   place-items: center;
-  padding: clamp(5rem, 10svh, 8rem) 5%;
+  padding: clamp(5rem, 10svh, 8rem) var(--site-gutter);
   background: #1c2c40;
 }
 
@@ -107,14 +107,9 @@
   transform-origin: right center;
 }
 
-.footer {
-  position: relative;
-}
-
 .inner {
   display: flex;
-  width: 90%;
-  max-width: 100rem;
+  width: var(--site-content-width);
   min-block-size: clamp(23rem, 34vw, 30.5rem);
   flex-direction: column;
   justify-content: space-between;
