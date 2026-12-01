@@ -56,7 +56,7 @@ const landingContent: LandingContent = {
     slides: [
       {
         title: "Your Complete Partner for Projects, Infrastructure, Architecture & Development.",
-        image: campus,
+        image: { ...campus, src: "/media/azure-campus-feature.webp", width: 960, height: 520 },
         href: "#about",
       },
       {
