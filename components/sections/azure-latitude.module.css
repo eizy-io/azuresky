@@ -173,7 +173,7 @@
 }
 
 .split,
-.location {
+.locationPanel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
@@ -341,8 +341,15 @@
 }
 
 .location {
-  align-items: center;
   border-block-start: 1px solid var(--project-line);
+}
+
+.locationTrack {
+  display: flow-root;
+}
+
+.locationPanel {
+  align-items: center;
 }
 
 .locationAddress {
@@ -391,7 +398,7 @@
   .intro,
   .blockHeading,
   .split,
-  .location {
+  .locationPanel {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -404,8 +411,51 @@
   }
 
   .split,
-  .location {
+  .locationPanel {
     gap: 1.875rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 480px) {
+  .locationTrack {
+    --location-pin-top: clamp(4.75rem, 10svh, 6.5rem);
+    --location-map-max-width: min(42rem, calc((100svh - var(--location-pin-top) - 1.5rem) * 28 / 29));
+  }
+
+  .locationTrack::after {
+    display: block;
+    block-size: clamp(17rem, 48svh, 33rem);
+    content: "";
+  }
+
+  .locationPanel {
+    position: sticky;
+    top: var(--location-pin-top);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 480px) and (max-width: 760px) {
+  .locationTrack {
+    --location-pin-top: max(4.75rem, calc((100svh + 3.75rem - min(93.22vw, 43.5rem)) / 2));
+  }
+
+  .locationTrack::after {
+    block-size: clamp(11rem, 38svh, 20rem);
+  }
+
+  .locationPanel {
+    display: contents;
+    position: static;
+  }
+
+  .locationCopy {
+    margin-block-end: 1.875rem;
+  }
+
+  .locationTrack [data-location-map] {
+    position: sticky;
+    top: var(--location-pin-top);
+    margin-inline: auto;
   }
 }
 

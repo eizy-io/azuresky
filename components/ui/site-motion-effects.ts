@@ -99,18 +99,40 @@ function revealFoliage(figure: HTMLElement) {
   });
 }
 
-function drawLocationRoute(map: HTMLElement) {
+function drawLocationRoute(track: HTMLElement) {
+  const panel = track.querySelector<HTMLElement>("[data-location-panel]");
+  const map = track.querySelector<HTMLElement>("[data-location-map]");
+  if (!panel || !map) return;
+
   const route = map.querySelector<SVGGElement>("[data-location-route]");
   const halo = map.querySelector<SVGCircleElement>("[data-location-halo]");
   if (!route || !halo) return;
 
-  gsap.timeline({
-    scrollTrigger: { trigger: map, start: "clamp(80% 90%)", once: true },
-  })
-    .fromTo(route, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 1.65, ease: "sine.inOut" })
-    .fromTo(halo, { scale: 0.8, opacity: 0.15, transformOrigin: "center" }, {
-      scale: 1, opacity: 0.52, duration: 0.45, ease: "power2.out",
-    }, "-=0.1");
+  const layout = gsap.matchMedia();
+  layout.add("(scripting: enabled) and (min-height: 480px)", () => {
+    const pinnedBottom = () => {
+      const pinned = getComputedStyle(panel).position === "sticky" ? panel : map;
+      return pinned.getBoundingClientRect().height + Number.parseFloat(getComputedStyle(pinned).top);
+    };
+
+    gsap.timeline({
+      scrollTrigger: {
+        trigger: track,
+        // The track stays in flow while its panel is pinned, including during a refresh.
+        start: () => `bottom ${pinnedBottom() + Number.parseFloat(getComputedStyle(track, "::after").height)}px`,
+        end: () => `bottom ${pinnedBottom()}px`,
+        scrub: true,
+      },
+    })
+      .fromTo(route, { strokeDashoffset: 1 }, {
+        strokeDashoffset: 0, autoRound: false, duration: 0.9, ease: "sine.inOut",
+      })
+      .fromTo(halo, { scale: 0.8, opacity: 0.15, transformOrigin: "center" }, {
+        scale: 1, opacity: 0.52, duration: 0.15, ease: "power2.out",
+      }, 0.85);
+  });
+
+  return () => layout.revert();
 }
 
 function animateDisclosure(details: HTMLDetailsElement, context: gsap.Context) {
@@ -169,7 +191,7 @@ function registerElement(element: HTMLElement) {
     if (element.hasAttribute("data-motion-parallax")) parallaxOnScroll(element);
     if (element.hasAttribute("data-motion-gallery-reveal")) openGalleryFrame(element);
     if (element.hasAttribute("data-motion-foliage")) revealFoliage(element);
-    if (element.hasAttribute("data-motion-location-map")) drawLocationRoute(element);
+    if (element.hasAttribute("data-motion-location-map")) return drawLocationRoute(element);
     if (element.hasAttribute("data-footer-reveal")) uncoverFooter(element);
     if (element instanceof HTMLDetailsElement && element.hasAttribute("data-motion-disclosure")) {
       return animateDisclosure(element, context);

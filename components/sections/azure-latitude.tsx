@@ -170,20 +170,24 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
         </section>
 
         <section className={`${styles.block} ${styles.location}`} id="latitude-location" aria-labelledby="latitude-location-title">
-          <div className={styles.locationCopy} data-motion-reveal>
-            <h3 id="latitude-location-title">Location</h3>
-            <p className={styles.locationAddress}>{location.address}</p>
-            <a className={styles.directions} href={location.directionsUrl}>
-              Get directions<span aria-hidden="true">↗</span>
-            </a>
-            <div className={styles.landmarks}>
-              <h4>Nearby landmarks</h4>
-              <ul>
-                {location.landmarks.map((landmark) => <li key={landmark}>{landmark}</li>)}
-              </ul>
+          <div className={styles.locationTrack} data-motion-location-map>
+            <div className={styles.locationPanel} data-location-panel>
+              <div className={styles.locationCopy} data-motion-reveal>
+                <h3 id="latitude-location-title">Location</h3>
+                <p className={styles.locationAddress}>{location.address}</p>
+                <a className={styles.directions} href={location.directionsUrl}>
+                  Get directions<span aria-hidden="true">↗</span>
+                </a>
+                <div className={styles.landmarks}>
+                  <h4>Nearby landmarks</h4>
+                  <ul>
+                    {location.landmarks.map((landmark) => <li key={landmark}>{landmark}</li>)}
+                  </ul>
+                </div>
+              </div>
+              <LatitudeRouteMap image={location.mapImage} />
             </div>
           </div>
-          <LatitudeRouteMap image={location.mapImage} />
         </section>
       </div>
     </section>

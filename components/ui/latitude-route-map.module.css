@@ -1,7 +1,7 @@
 .map {
   position: relative;
   width: 100%;
-  max-width: 42rem;
+  max-width: var(--location-map-max-width, 42rem);
   min-width: 0;
   justify-self: end;
   overflow: hidden;

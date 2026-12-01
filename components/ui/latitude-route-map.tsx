@@ -20,7 +20,7 @@ const stops = [[95, 641], [190, 562], [362.5, 380.5], [396.5, 249], destination]
 
 export function LatitudeRouteMap({ image }: { readonly image: LandingImage }) {
   return (
-    <figure className={styles.map} data-motion-location-map>
+    <figure className={styles.map} data-location-map>
       <Image
         {...image}
         alt={image.alt}
