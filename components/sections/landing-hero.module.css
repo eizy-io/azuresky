@@ -48,7 +48,8 @@
   justify-content: center;
   min-height: 65vh;
   min-height: 65svh;
-  padding: clamp(4rem, 11svh, 6.75rem) 5% 0 12.5%;
+  padding-block-start: clamp(4rem, 11svh, 6.75rem);
+  padding-inline: 5%;
 }
 
 .title {
@@ -195,10 +196,6 @@
 }
 
 @media (max-width: 767px) {
-  .titleArea {
-    padding-left: 5%;
-  }
-
   .title {
     font-size: 49px;
   }
@@ -223,10 +220,6 @@
 
   .content {
     padding-bottom: 5%;
-  }
-
-  .titleArea {
-    padding-inline: 2.5%;
   }
 
   .actions {
@@ -256,7 +249,7 @@
 
 @media (max-height: 560px) and (orientation: landscape) {
   .titleArea {
-    padding-top: 62px;
+    padding-block-start: 62px;
   }
 
   .title {

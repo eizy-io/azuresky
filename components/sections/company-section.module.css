@@ -4,8 +4,10 @@
 
 .grid {
   display: grid;
+  width: 90%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+  margin-inline: auto;
 }
 
 .copy {
@@ -13,7 +15,6 @@
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  padding-left: 5%;
 }
 
 .title {
@@ -21,7 +22,6 @@
   font-size: clamp(2rem, 3.6vw, 3rem);
   font-weight: 400;
   line-height: 1.2;
-  text-indent: clamp(50px, 9vw, 140px);
 }
 
 .intro,
@@ -45,7 +45,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem 1rem;
   margin-top: clamp(2rem, 6vw, 6rem);
-  padding-left: 10%;
 }
 
 .copy p {
@@ -53,13 +52,13 @@
 }
 
 .bridge {
-  margin: 2rem 0 0 10%;
+  margin-block-start: 2rem;
   color: var(--ink);
   font-weight: 600;
 }
 
 .action {
-  margin: 1.25rem 0 0 10%;
+  margin-block-start: 1.25rem;
   padding: 15px 30px;
   border: 1px solid var(--ink);
   border-radius: 4px;
@@ -79,7 +78,7 @@
 .photo {
   display: grid;
   min-height: 0;
-  padding: 5%;
+  padding-block: 5%;
 }
 
 .photoFrame {
@@ -126,30 +125,9 @@
   left: auto;
 }
 
-@media (min-width: 1920px) {
-  .copy {
-    padding-left: 15%;
-  }
-}
-
-@media (max-width: 991px) {
-  .details {
-    padding-left: 0;
-  }
-
-  .action,
-  .bridge {
-    margin-left: 0;
-  }
-}
-
 @media (max-width: 767px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .copy {
-    padding-inline: 5%;
   }
 
   .photo img {

@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
   gap: clamp(2.5rem, 7.5vw, 8rem);
-  padding: clamp(3rem, 6.5vw, 6.5rem) 10%;
+  padding: clamp(3rem, 6.5vw, 6.5rem) 5%;
   background: #f6f6f6;
   color: var(--ink);
   scroll-margin-top: 0.5rem;
@@ -139,7 +139,6 @@
   .section {
     grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
-    padding-inline: 5%;
   }
 }
 
