@@ -1,0 +1,162 @@
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(2.5rem, 7.5vw, 8rem);
+  padding: clamp(3rem, 6.5vw, 6.5rem) 10%;
+  background: #f6f6f6;
+  color: var(--ink);
+  scroll-margin-top: 0.5rem;
+}
+
+.intro h2 {
+  max-width: 15ch;
+  font-size: clamp(2rem, 4.2vw, 3.65rem);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+  text-wrap: balance;
+}
+
+.intro p {
+  max-width: 35ch;
+  margin-block-start: 1rem;
+  color: var(--body-ink);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.form {
+  min-width: 0;
+}
+
+.contactFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form label {
+  display: grid;
+  min-width: 0;
+  gap: 0.55rem;
+}
+
+.form label > span {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.optional {
+  color: #525252;
+  font-weight: 400;
+}
+
+.form :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #707070;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.description {
+  margin-block-start: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.1rem;
+  margin-block-start: 1.25rem;
+}
+
+.actions button {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding: 0.75rem 1.2rem;
+  border: 1px solid #12202a;
+  border-radius: 4px;
+  background: #12202a;
+  color: var(--paper);
+  cursor: pointer;
+}
+
+.actions button:is(:hover, :focus-visible) {
+  background: var(--paper);
+  color: #12202a;
+}
+
+.actions p {
+  max-width: 30ch;
+  color: #30353a;
+  font-size: 0.8rem;
+}
+
+.downloadIcon {
+  position: relative;
+  width: 0.85rem;
+  height: 0.95rem;
+  border-bottom: 1px solid;
+}
+
+.downloadIcon::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 0.58rem;
+  background: currentColor;
+  content: "";
+}
+
+.downloadIcon::after {
+  position: absolute;
+  top: 0.24rem;
+  left: calc(50% - 0.2rem);
+  width: 0.4rem;
+  aspect-ratio: 1;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+  content: "";
+  transform: rotate(45deg);
+}
+
+@media (max-width: 767px) {
+  .section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding-inline: 5%;
+  }
+}
+
+@media (max-width: 479px) {
+  .contactFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (scripting: none) {
+  .form {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .actions button {
+    transition: background-color 250ms var(--motion-ease), color 250ms var(--motion-ease);
+  }
+}

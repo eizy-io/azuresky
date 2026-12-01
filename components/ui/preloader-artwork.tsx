@@ -4,7 +4,13 @@ import styles from "./site-preloader.module.css";
 export function PreloaderArtwork() {
   return (
     <div className={styles.artwork} aria-hidden="true">
-      <div className={styles.guides} />
+      <div className={styles.guides}>
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
       <Image
         src="/media/azure-sky-logo.png"
         alt=""

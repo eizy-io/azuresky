@@ -43,7 +43,7 @@
 }
 
 .stage:nth-child(even) {
-  transform: translateY(var(--stage-offset));
+  translate: 0 var(--stage-offset);
 }
 
 .stageFigure {
@@ -131,17 +131,17 @@
   padding: 0.75rem 1.2rem;
   border: 1px solid var(--ink);
   border-radius: 4px;
-  background: var(--paper);
-  color: var(--ink);
+  background: #12202a;
+  color: var(--paper);
   font-size: 0.875rem;
   line-height: 1.2;
   text-decoration: none;
   transition: background-color 250ms var(--motion-ease), color 250ms var(--motion-ease);
 }
 
-.contactLink:hover {
-  background: var(--ink);
-  color: var(--paper);
+.contactLink:is(:hover, :focus-visible) {
+  background: var(--paper);
+  color: var(--ink);
 }
 
 .arrow {
@@ -190,7 +190,7 @@
   }
 
   .stage:nth-child(even) {
-    transform: none;
+    translate: none;
   }
 
   .stageDescription {

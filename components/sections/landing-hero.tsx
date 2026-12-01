@@ -24,10 +24,19 @@ export function LandingHero({ content }: { content: LandingContent["hero"] }) {
         <div className={styles.titleArea}>
           <h1 id="landing-title" className={styles.title}>
             {content.headline.map((line) => (
-              <span className={styles.titleLine} key={line}>{line} </span>
+              <span className={styles.titleLine} key={line}>
+                <span>{line} </span>
+              </span>
             ))}
           </h1>
           <p className={styles.tagline}>{content.tagline}</p>
+          <div className={styles.actions}>
+            <a className={styles.cta} href="#project-brief">
+              Start a project
+              <span className={styles.ctaArrow} aria-hidden="true" />
+            </a>
+            <a className={styles.secondaryAction} href="#services">Explore our services</a>
+          </div>
         </div>
         <HeroCarousel slides={content.slides} />
       </div>

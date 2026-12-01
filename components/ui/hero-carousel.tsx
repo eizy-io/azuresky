@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, TouchEvent } from "react";
 import type { HeroSlide } from "@/types/landing";
 import styles from "./hero-carousel.module.css";
@@ -15,13 +15,47 @@ function Arrow({ reverse = false }: { reverse?: boolean }) {
 }
 
 export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
-  const [{ active, previous }, setSelection] = useState({ active: 0, previous: -1 });
+  const [{ active, previous, direction }, setSelection] = useState({ active: 0, previous: -1, direction: 1 });
+  const track = useRef<HTMLDivElement>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    if (previous < 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const current = track.current?.querySelector('[data-active="true"]');
+    const copy = current?.querySelector<HTMLElement>("[data-slide-copy]");
+    const picture = current?.querySelector<HTMLElement>("[data-slide-picture]");
+    if (!copy || !picture) return;
+
+    const ease = [.16, 1, .3, 1] as const;
+    const tweens: { cancel: () => void }[] = [];
+    let disposed = false;
+
+    void import("framer-motion/dom").then(({ animateMini }) => {
+      if (disposed) return;
+      tweens.push(
+        animateMini(copy, {
+          transform: ["translate3d(" + (direction * 14) + "px, 26px, 0)", "translate3d(0, 0, 0)"],
+          opacity: [.27, 1],
+        }, { duration: .74, ease, delay: .12 }),
+        animateMini(picture, {
+          clipPath: ["inset(7% 0 12% 0 round 4px)", "inset(0% 0 0% 0 round 4px)"],
+          opacity: [.3, 1],
+        }, { duration: .78, ease, delay: .1 }),
+      );
+    }).catch(() => undefined);
+
+    return () => {
+      disposed = true;
+      tweens.forEach((tween) => tween.cancel());
+    };
+  }, [active, direction, previous]);
 
   function move(direction: number) {
     setSelection(({ active }) => ({
       active: (active + direction + slides.length) % slides.length,
       previous: active,
+      direction,
     }));
   }
 
@@ -77,7 +111,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
           </button>
         </div>
       )}
-      <div className={styles.track} aria-live="polite">
+      <div className={styles.track} ref={track} aria-live="polite">
         {slides.map(({ title, image, href }, index) => (
           <article
             className={styles.slide}
@@ -87,14 +121,14 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
             data-active={index === active}
             inert={index !== active}
           >
-            <div className={styles.copy}>
+            <div className={styles.copy} data-slide-copy>
               <h2>{title}</h2>
               <a className={styles.readMore} href={href} aria-label={"Read more: " + title}>
                 <span>Read more</span>
               </a>
             </div>
             <div className={styles.media}>
-              <div className={styles.picture}>
+              <div className={styles.picture} data-slide-picture>
                 {(index === active || index === previous) && (
                   <Image
                     {...image}

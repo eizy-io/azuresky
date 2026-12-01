@@ -1,10 +1,12 @@
 import { Suspense } from "react";
+import { AzureFooter } from "@/components/sections/azure-footer";
 import { AzureLifecycle } from "@/components/sections/azure-lifecycle";
 import { AzureServices } from "@/components/sections/azure-services";
 import { CompanySection } from "@/components/sections/company-section";
 import { LandingHero } from "@/components/sections/landing-hero";
 import { SectionPreloader } from "@/components/ui/page-preloader";
 import { SiteHeader } from "@/components/ui/site-header";
+import { SiteMotion } from "@/components/ui/site-motion";
 import { getAzureLifecycle } from "@/lib/api/azure-lifecycle";
 import { getAzureServices } from "@/lib/api/azure-services";
 import { getLandingPage } from "@/lib/api/landing";
@@ -23,8 +25,10 @@ export default function Page() {
         <Suspense fallback={<SectionPreloader />}>
           <AzureServices content={services} />
           <AzureLifecycle content={lifecycle} />
+          <SiteMotion />
         </Suspense>
       </main>
+      <AzureFooter content={navigation} />
     </>
   );
 }

@@ -7,8 +7,8 @@ export function AzureServices({ content }: { readonly content: AzureServicesCont
     <>
       <section className={styles.expertise} id="expertise" aria-labelledby="expertise-title">
         <div className={styles.expertiseCopy}>
-          <h2 className={styles.title} id="expertise-title">Our Expertise</h2>
-          <ul className={styles.expertiseLinks}>
+          <h2 className={styles.title} id="expertise-title" data-motion-reveal>Our Expertise</h2>
+          <ul className={styles.expertiseLinks} data-motion-stagger>
             {content.expertise.map(({ href, label }) => (
               <li key={href}>
                 <a href={href}>
@@ -28,16 +28,16 @@ export function AzureServices({ content }: { readonly content: AzureServicesCont
       </section>
 
       <section className={styles.directory} id="services" aria-labelledby="services-title">
-        <h2 className={styles.title} id="services-title">Our Services</h2>
+        <h2 className={styles.title} id="services-title" data-motion-reveal>Our Services</h2>
         <div className={styles.entries}>
           {content.services.map(({ id, index, title, scope, note }) => (
-            <details className={styles.service} key={id}>
+            <details className={styles.service} key={id} data-motion-disclosure>
               <summary className={styles.summary}>
                 <span className={styles.index} aria-hidden="true">{index}</span>
                 <span>{title}</span>
                 <span className={styles.icon} aria-hidden="true" />
               </summary>
-              <div className={styles.scope} id={id}>
+              <div className={styles.scope} id={id} data-motion-details>
                 <ul>
                   {scope.map((item) => <li key={item}>{item}</li>)}
                 </ul>
