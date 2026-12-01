@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import { AzureLifecycle } from "@/components/sections/azure-lifecycle";
 import { AzureServices } from "@/components/sections/azure-services";
 import { CompanySection } from "@/components/sections/company-section";
 import { LandingHero } from "@/components/sections/landing-hero";
+import { SectionPreloader } from "@/components/ui/page-preloader";
 import { SiteHeader } from "@/components/ui/site-header";
 import { getAzureLifecycle } from "@/lib/api/azure-lifecycle";
 import { getAzureServices } from "@/lib/api/azure-services";
@@ -18,8 +20,10 @@ export default function Page() {
       <main id="main-content" tabIndex={-1}>
         <LandingHero content={hero} />
         <CompanySection content={company} />
-        <AzureServices content={services} />
-        <AzureLifecycle content={lifecycle} />
+        <Suspense fallback={<SectionPreloader />}>
+          <AzureServices content={services} />
+          <AzureLifecycle content={lifecycle} />
+        </Suspense>
       </main>
     </>
   );

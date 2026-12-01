@@ -10,3 +10,13 @@ export function PagePreloader() {
     </main>
   );
 }
+
+export function SectionPreloader() {
+  return (
+    <div className={styles.sectionPreloader}>
+      <PreloaderArtwork />
+      <p className={styles.status} role="status">Loading services and project lifecycle…</p>
+      <noscript><p className={styles.status}>Enable JavaScript to view services and the project lifecycle.</p></noscript>
+    </div>
+  );
+}

@@ -1,5 +1,6 @@
 .entry,
-.pagePreloader {
+.pagePreloader,
+.sectionPreloader {
   --loader-field: #12202a;
   --loader-rule: #e6cb96;
   background: var(--loader-field);
@@ -27,6 +28,19 @@
   position: relative;
   min-block-size: 100vh;
   min-block-size: 100svh;
+}
+
+.sectionPreloader {
+  position: relative;
+  min-block-size: max(330px, 50svh);
+}
+
+.sectionPreloader .logo {
+  height: 7rem;
+}
+
+.sectionPreloader .progress {
+  inset-block-start: calc(50% + 4rem);
 }
 
 .artwork {
