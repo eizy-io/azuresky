@@ -21,6 +21,8 @@ const latitude: AzureLatitudeContent = {
       "Aerial rendering of Latitude Wayanad’s apartments and rows of homes surrounded by forest",
       2200, 1279,
     ),
+    foliage: latitudeImage("monstera.webp", "", 398, 759),
+    foliageOutline: latitudeImage("monstera-outline.webp", "", 479, 767),
     exterior: latitudeImage(
       "exterior.webp",
       "Front elevation rendering of Latitude Wayanad at dusk",

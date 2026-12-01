@@ -94,6 +94,26 @@
   aspect-ratio: 2 / 1;
 }
 
+.decoratedMedia {
+  position: relative;
+}
+
+.foliage {
+  position: absolute;
+  z-index: 1;
+  inset-block-end: 0;
+  inset-inline-start: clamp(-3.5rem, -3.8vw, -0.625rem);
+  width: clamp(5.25rem, 11vw, 11.5rem);
+  height: auto;
+  pointer-events: none;
+  transform-origin: left bottom;
+  user-select: none;
+}
+
+.foliageOutline {
+  width: clamp(4.75rem, 9vw, 9.5rem);
+}
+
 .caption {
   margin-block-start: 0.75rem;
   color: var(--project-muted);
@@ -399,6 +419,14 @@
 }
 
 @media (max-width: 479px) {
+  .foliage {
+    width: 4.5rem;
+  }
+
+  .foliageOutline {
+    width: 4.25rem;
+  }
+
   .gallery {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -413,6 +441,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .foliage {
+    opacity: 0;
+  }
+
   .indicator::after {
     transition: transform 230ms var(--motion-ease);
   }

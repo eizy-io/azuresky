@@ -25,6 +25,8 @@ export interface AzureLatitudeContent {
   readonly homes: readonly LatitudeHome[];
   readonly images: {
     readonly aerial: LandingImage;
+    readonly foliage: LandingImage;
+    readonly foliageOutline: LandingImage;
     readonly exterior: LandingImage;
     readonly exteriorMobile: LandingImage;
     readonly pool: LandingImage;

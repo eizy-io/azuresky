@@ -6,6 +6,7 @@ const motionSelectors = [
   "[data-motion-stagger]",
   "[data-motion-parallax]",
   "[data-motion-gallery-reveal]",
+  "[data-motion-foliage]",
   "[data-motion-disclosure]",
   "[data-footer-reveal]",
 ].join(", ");
@@ -71,6 +72,24 @@ function openGalleryFrame(frame: HTMLElement) {
   });
 }
 
+function revealFoliage(figure: HTMLElement) {
+  const leaf = figure.querySelector("[data-motion-foliage-media]");
+  if (!leaf) return;
+
+  gsap.fromTo(leaf, { opacity: 0, y: 18, scale: 0.96 }, {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    duration: 1.35,
+    ease: "sine.inOut",
+    scrollTrigger: {
+      trigger: figure,
+      start: "top 84%",
+      once: true,
+    },
+  });
+}
+
 function animateDisclosure(details: HTMLDetailsElement, context: gsap.Context) {
   const content = details.querySelector("[data-motion-details]");
   if (!content) return;
@@ -126,6 +145,7 @@ function registerElement(element: HTMLElement) {
     }
     if (element.hasAttribute("data-motion-parallax")) parallaxOnScroll(element);
     if (element.hasAttribute("data-motion-gallery-reveal")) openGalleryFrame(element);
+    if (element.hasAttribute("data-motion-foliage")) revealFoliage(element);
     if (element.hasAttribute("data-footer-reveal")) uncoverFooter(element);
     if (element instanceof HTMLDetailsElement && element.hasAttribute("data-motion-disclosure")) {
       return animateDisclosure(element, context);

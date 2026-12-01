@@ -27,9 +27,18 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
           </div>
         </header>
 
-        <figure>
-          <div className={`${styles.photo} ${styles.cover}`} data-motion-parallax>
-            <Image {...images.aerial} alt={images.aerial.alt} sizes="(max-width: 1600px) 90vw, 1440px" />
+        <figure data-motion-foliage>
+          <div className={styles.decoratedMedia}>
+            <div className={`${styles.photo} ${styles.cover}`} data-motion-parallax>
+              <Image {...images.aerial} alt={images.aerial.alt} sizes="(max-width: 1600px) 90vw, 1440px" />
+            </div>
+            <Image
+              {...images.foliage}
+              alt=""
+              className={styles.foliage}
+              sizes="(max-width: 760px) 84px, (max-width: 1600px) 11vw, 184px"
+              data-motion-foliage-media
+            />
           </div>
           <figcaption className={styles.caption}>Aerial render from the project brochure</figcaption>
         </figure>
@@ -90,9 +99,18 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
           </header>
 
           <div className={styles.split}>
-            <figure>
-              <div className={`${styles.photo} ${styles.pool}`} data-motion-parallax>
-                <Image {...images.pool} alt={images.pool.alt} sizes={halfWidth} />
+            <figure data-motion-foliage>
+              <div className={styles.decoratedMedia}>
+                <div className={`${styles.photo} ${styles.pool}`} data-motion-parallax>
+                  <Image {...images.pool} alt={images.pool.alt} sizes={halfWidth} />
+                </div>
+                <Image
+                  {...images.foliageOutline}
+                  alt=""
+                  className={`${styles.foliage} ${styles.foliageOutline}`}
+                  sizes="(max-width: 760px) 76px, (max-width: 1700px) 9vw, 152px"
+                  data-motion-foliage-media
+                />
               </div>
               <figcaption className={styles.caption}>Infinity pool and landscaped terrace</figcaption>
             </figure>
