@@ -24,9 +24,9 @@ export function CompanySection({ content }: { content: LandingContent["company"]
         </div>
       </div>
       <div className={styles.gallery}>
-        {content.gallery.map((image) => (
-          <figure className={styles.galleryFrame} key={image.src} data-motion-parallax>
-            <Image {...image} alt={image.alt} sizes="(max-width: 767px) 65vw, 40vw" />
+        {content.gallery.map((image, index) => (
+          <figure className={styles.galleryFrame} key={image.src} data-motion-gallery-reveal={index === 0 ? "down" : "up"}>
+            <Image {...image} alt={image.alt} sizes="(max-width: 767px) 77vw, 40vw" />
           </figure>
         ))}
       </div>

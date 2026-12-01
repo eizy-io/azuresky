@@ -5,6 +5,7 @@ const motionSelectors = [
   "[data-motion-reveal]",
   "[data-motion-stagger]",
   "[data-motion-parallax]",
+  "[data-motion-gallery-reveal]",
   "[data-motion-disclosure]",
   "[data-footer-reveal]",
 ].join(", ");
@@ -52,6 +53,24 @@ function parallaxOnScroll(viewport: HTMLElement) {
   });
 }
 
+function openGalleryFrame(frame: HTMLElement) {
+  if (frame.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+
+  const opensUp = frame.dataset.motionGalleryReveal === "up";
+  const clipped = opensUp ? "inset(35% 0% 0% 0%)" : "inset(0% 0% 35% 0%)";
+
+  gsap.fromTo(frame, { clipPath: clipped }, {
+    clipPath: "inset(0% 0% 0% 0%)",
+    ease: "sine.inOut",
+    scrollTrigger: {
+      trigger: frame,
+      start: opensUp ? "clamp(center 96%)" : "clamp(top 94%)",
+      end: opensUp ? "clamp(center 43%)" : "clamp(top 41%)",
+      scrub: 0.85,
+    },
+  });
+}
+
 function animateDisclosure(details: HTMLDetailsElement, context: gsap.Context) {
   const content = details.querySelector("[data-motion-details]");
   if (!content) return;
@@ -74,20 +93,28 @@ function animateDisclosure(details: HTMLDetailsElement, context: gsap.Context) {
   return () => details.removeEventListener("toggle", handleToggle);
 }
 
-function uncoverFooter(footer: HTMLElement) {
-  const inner = footer.querySelector("[data-footer-inner]");
-  if (!inner) return;
+function uncoverFooter(closing: HTMLElement) {
+  const footer = closing.querySelector("footer");
+  const panel = closing.querySelector("[data-footer-panel]");
+  const inner = closing.querySelector("[data-footer-inner]");
+  if (!footer || !panel || !inner) return;
 
-  gsap.fromTo(inner, { yPercent: 40 }, {
-    yPercent: 0,
-    ease: "none",
+  const edgeInset = () => window.innerWidth <= 680
+    ? "inset(0% 2.1% 0% 2.1% round 0px 0px 4px 4px)"
+    : "inset(0% 1.55% 0% 1.55% round 0px 0px 9px 9px)";
+
+  gsap.timeline({
+    defaults: { duration: 1, ease: "none" },
     scrollTrigger: {
       trigger: footer,
       start: "clamp(top bottom)",
-      end: "clamp(top 38%)",
-      scrub: true,
+      end: "max",
+      scrub: 0.65,
+      invalidateOnRefresh: true,
     },
-  });
+  })
+    .fromTo(panel, { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)" }, { clipPath: edgeInset }, 0)
+    .fromTo(inner, { y: () => -Math.min(116, window.innerWidth * 0.08), opacity: 0.28 }, { y: 0, opacity: 1 }, 0);
 }
 
 function registerElement(element: HTMLElement) {
@@ -98,6 +125,7 @@ function registerElement(element: HTMLElement) {
       revealOnScroll(children, context);
     }
     if (element.hasAttribute("data-motion-parallax")) parallaxOnScroll(element);
+    if (element.hasAttribute("data-motion-gallery-reveal")) openGalleryFrame(element);
     if (element.hasAttribute("data-footer-reveal")) uncoverFooter(element);
     if (element instanceof HTMLDetailsElement && element.hasAttribute("data-motion-disclosure")) {
       return animateDisclosure(element, context);

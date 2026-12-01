@@ -36,7 +36,12 @@ export default function Page() {
           <SiteMotion />
         </Suspense>
       </main>
-      <AzureFooter content={navigation} address={footer.address} />
+      <AzureFooter
+        content={navigation}
+        address={footer.address}
+        background={latitude.images.exterior}
+        mobileBackground={latitude.images.exteriorMobile}
+      />
     </>
   );
 }
