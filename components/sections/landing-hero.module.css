@@ -1,0 +1,116 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #3e596c;
+  scroll-margin-top: -60px;
+}
+
+.background {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
+}
+
+.headerTransitionPoint {
+  position: absolute;
+  inset: min(16svh, 160px) auto auto 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.content {
+  padding-bottom: 5vh;
+}
+
+.titleArea {
+  display: flex;
+  align-items: center;
+  min-height: 65vh;
+  min-height: 65svh;
+  padding-inline: 12.5% 5%;
+}
+
+.title {
+  margin-top: -5px;
+  color: var(--paper);
+  font-size: 56px;
+  font-weight: 400;
+  line-height: 1.11;
+  text-shadow: 0 1px 12px rgb(0 0 0 / 22%);
+}
+
+.titleLine {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .titleLine {
+    animation: reveal-title 850ms var(--motion-ease) both;
+  }
+
+  .titleLine:nth-child(2) {
+    animation-delay: 50ms;
+  }
+
+  .titleLine:nth-child(3) {
+    animation-delay: 100ms;
+  }
+
+  @keyframes reveal-title {
+    from {
+      opacity: .72;
+      transform: translateY(10px);
+    }
+  }
+}
+
+@media (max-width: 991px) {
+  .titleArea {
+    min-height: 60vh;
+    min-height: 60svh;
+  }
+
+  .content {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .titleArea {
+    padding-left: 5%;
+  }
+
+  .title {
+    font-size: 49px;
+  }
+}
+
+@media (max-width: 479px) {
+  .hero {
+    margin-bottom: 10%;
+  }
+
+  .background {
+    height: calc(100svh + 5vw);
+  }
+
+  .content {
+    padding-bottom: 5%;
+  }
+
+  .titleArea {
+    padding-inline: 2.5%;
+  }
+
+  .title {
+    font-size: clamp(28px, 9vw, 35px);
+    line-height: 1.06;
+  }
+}

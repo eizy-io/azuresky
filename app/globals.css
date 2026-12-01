@@ -1,0 +1,74 @@
+@font-face {
+  font-family: Sora;
+  src: url("/media/sora-latin-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Montserrat;
+  src: url("/media/montserrat-latin-700.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #fff;
+  --ink: #000;
+  --body-ink: #333;
+  --accent: #fff36b;
+  --body-font: Sora, Arial, sans-serif;
+  --label-font: Montserrat, Arial, sans-serif;
+  --motion-ease: cubic-bezier(.165, .84, .44, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 60px;
+}
+
+body {
+  min-width: 0;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--body-ink);
+  background: var(--paper);
+  font: 400 14px/20px var(--body-font);
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+img {
+  vertical-align: middle;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid #356ab8;
+  outline-offset: 3px;
+}
+
+::selection {
+  color: var(--ink);
+  background: var(--accent);
+}

@@ -1,0 +1,162 @@
+.problem {
+  min-height: 100vh;
+  margin-block: 5%;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: 5%;
+}
+
+.title {
+  color: var(--ink);
+  font-size: 3em;
+  font-weight: 400;
+  line-height: 1.2;
+  text-indent: 140px;
+}
+
+.note {
+  color: #656565;
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20%;
+  padding-left: 10%;
+}
+
+.action {
+  margin: 10% 0 0 10%;
+  padding: 15px 30px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 1.1em;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.action:hover {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.photo {
+  padding: 5%;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 90vh;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.gallery {
+  position: relative;
+  height: 80vh;
+}
+
+.gallery img {
+  position: absolute;
+  left: 10%;
+  width: 40%;
+  height: auto;
+  max-height: 30vh;
+  object-fit: cover;
+}
+
+.gallery img:first-child {
+  top: 0;
+}
+
+.gallery img:last-child {
+  right: 5%;
+  bottom: 0;
+  left: auto;
+}
+
+@media (min-width: 1920px) {
+  .copy {
+    padding-left: 15%;
+  }
+}
+
+@media (max-width: 991px) {
+  .details {
+    padding-left: 0;
+  }
+
+  .action {
+    margin-left: 0;
+  }
+
+  .title {
+    text-indent: 120px;
+  }
+}
+
+@media (max-width: 767px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .copy {
+    padding-inline: 5%;
+  }
+}
+
+@media (max-width: 479px) {
+  .title {
+    font-size: clamp(32px, 10.75vw, 42px);
+    text-indent: 50px;
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .action {
+    transition: color 350ms var(--motion-ease), background-color 350ms var(--motion-ease);
+  }
+
+  @supports (animation-timeline: view()) {
+    .gallery img {
+      animation: float-photo linear both;
+      animation-timeline: view();
+      --photo-travel: -100px;
+    }
+
+    .gallery img:last-child {
+      --photo-travel: -200px;
+    }
+
+    @keyframes float-photo {
+      from {
+        transform: translateY(0);
+      }
+
+      to {
+        transform: translateY(var(--photo-travel));
+      }
+    }
+  }
+}
