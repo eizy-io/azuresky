@@ -9,6 +9,14 @@
   background: #d4d6ce;
 }
 
+.artwork {
+  position: relative;
+}
+
+.backdrop {
+  display: none;
+}
+
 .image {
   display: block;
   width: 100%;
@@ -55,5 +63,41 @@
 @media (max-width: 760px) {
   .map {
     justify-self: center;
+  }
+}
+
+@media (min-width: 992px) {
+  .map {
+    --map-height: clamp(22rem, 68svh, 42rem);
+    --map-crop-height: 625;
+    --map-crop-top: 55;
+    display: grid;
+    max-width: none;
+    isolation: isolate;
+    place-items: center;
+    background: #a8aaa3;
+  }
+
+  .backdrop {
+    position: absolute;
+    z-index: -1;
+    inset: -1.5rem;
+    display: block;
+    width: calc(100% + 3rem);
+    height: calc(100% + 3rem);
+    object-fit: cover;
+    filter: grayscale(0.85) contrast(0.8) brightness(1.29) blur(12px);
+  }
+
+  .artwork {
+    width: min(100%, calc(var(--map-height) * 700 / var(--map-crop-height)));
+    overflow: hidden;
+    aspect-ratio: 700 / var(--map-crop-height);
+  }
+
+  .artwork :is(.image, .overlay) {
+    position: absolute;
+    inset: calc(-100% * var(--map-crop-top) / var(--map-crop-height)) 0 auto;
+    height: calc(100% * 725 / var(--map-crop-height));
   }
 }

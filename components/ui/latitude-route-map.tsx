@@ -17,35 +17,34 @@ const route = `
 `;
 const destination = [458, 112] as const;
 const stops = [[95, 641], [190, 562], [362.5, 380.5], [396.5, 249], destination] as const;
+const mapSizes = "(max-width: 760px) 90vw, (max-width: 991px) 44vw, min(57vw, clamp(394px, 76.16svh, 753px))";
 
 export function LatitudeRouteMap({ image }: { readonly image: LandingImage }) {
   return (
     <figure className={styles.map} data-location-map>
-      <Image
-        {...image}
-        alt={image.alt}
-        className={styles.image}
-        sizes="(max-width: 760px) 90vw, (max-width: 1528px) 44vw, 672px"
-      />
-      <svg className={styles.overlay} viewBox="0 0 700 725" fill="none" aria-hidden="true">
-        <defs>
-          <mask id="latitude-route-labels" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="725">
-            <rect width="700" height="725" fill="white" />
-            {stops.map(([x, y]) => <circle key={y} cx={x} cy={y} r="9.5" fill="black" />)}
-            <rect x="330" y="386" width="39" height="23" fill="black" />
-            <rect x="224" y="523" width="14" height="14" fill="black" />
-          </mask>
-        </defs>
-        <g className={styles.route} mask="url(#latitude-route-labels)" data-location-route>
-          <path className={styles.routeEdge} d={route} pathLength="1" />
-          <path className={styles.routeLine} d={route} pathLength="1" />
-        </g>
-        <circle
-          cx={destination[0]} cy={destination[1]} r="15"
-          className={styles.destinationHalo} data-location-halo
-        />
-        <circle cx={destination[0]} cy={destination[1]} r="11" className={styles.destinationRing} />
-      </svg>
+      <Image {...image} alt="" className={styles.backdrop} sizes={mapSizes} />
+      <div className={styles.artwork}>
+        <Image {...image} alt={image.alt} className={styles.image} sizes={mapSizes} />
+        <svg className={styles.overlay} viewBox="0 0 700 725" fill="none" aria-hidden="true">
+          <defs>
+            <mask id="latitude-route-labels" maskUnits="userSpaceOnUse" x="0" y="0" width="700" height="725">
+              <rect width="700" height="725" fill="white" />
+              {stops.map(([x, y]) => <circle key={y} cx={x} cy={y} r="9.5" fill="black" />)}
+              <rect x="330" y="386" width="39" height="23" fill="black" />
+              <rect x="224" y="523" width="14" height="14" fill="black" />
+            </mask>
+          </defs>
+          <g className={styles.route} mask="url(#latitude-route-labels)" data-location-route>
+            <path className={styles.routeEdge} d={route} pathLength="1" />
+            <path className={styles.routeLine} d={route} pathLength="1" />
+          </g>
+          <circle
+            cx={destination[0]} cy={destination[1]} r="15"
+            className={styles.destinationHalo} data-location-halo
+          />
+          <circle cx={destination[0]} cy={destination[1]} r="11" className={styles.destinationRing} />
+        </svg>
+      </div>
     </figure>
   );
 }

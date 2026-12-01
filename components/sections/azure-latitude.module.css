@@ -352,6 +352,12 @@
   align-items: center;
 }
 
+@media (min-width: 992px) {
+  .locationPanel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.92fr);
+  }
+}
+
 .locationAddress {
   margin-block: 1.25rem 1.4rem;
 }
