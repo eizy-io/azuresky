@@ -38,6 +38,9 @@ const landingContent: LandingContent = {
       { label: "Contact", href: "#contact" },
     ],
   },
+  footer: {
+    address: "Kartikulam Road, Mananthavady, Wayanad, Kerala 670645, India.",
+  },
   hero: {
     headline: ["Complete Project", "Consultancy &", "Development Solutions"],
     tagline: "From Vision to Execution. One Partner for Every Stage.",

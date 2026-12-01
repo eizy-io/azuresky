@@ -44,6 +44,14 @@
   max-width: 11ch;
 }
 
+.address {
+  max-inline-size: 34ch;
+  margin-block-start: 0.75rem;
+  color: #d2dae0;
+  font-style: normal;
+  line-height: 1.6;
+}
+
 .navigation ul {
   display: flex;
   flex-wrap: wrap;

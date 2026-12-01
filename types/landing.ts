@@ -22,6 +22,9 @@ export interface LandingContent {
     brand: string;
     links: readonly NavigationLink[];
   };
+  footer: {
+    address: string;
+  };
   hero: {
     headline: readonly string[];
     tagline: string;

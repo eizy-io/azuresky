@@ -12,7 +12,7 @@ import { getAzureServices } from "@/lib/api/azure-services";
 import { getLandingPage } from "@/lib/api/landing";
 
 export default function Page() {
-  const { navigation, hero, company } = getLandingPage();
+  const { navigation, hero, company, footer } = getLandingPage();
   const services = getAzureServices();
   const lifecycle = getAzureLifecycle();
 
@@ -28,7 +28,7 @@ export default function Page() {
           <SiteMotion />
         </Suspense>
       </main>
-      <AzureFooter content={navigation} />
+      <AzureFooter content={navigation} address={footer.address} />
     </>
   );
 }
