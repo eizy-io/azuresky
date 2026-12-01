@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { OrbisOfferDialog } from "@/components/ui/orbis-offer-dialog";
 import { WheelScroll } from "@/components/ui/site-motion";
 import { SitePreloader } from "@/components/ui/site-preloader";
 import statusStyles from "@/components/ui/page-status.module.css";
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <WheelScroll />
         <SitePreloader />
         {children}
+        <OrbisOfferDialog />
       </body>
     </html>
   );

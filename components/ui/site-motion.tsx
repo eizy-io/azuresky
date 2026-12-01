@@ -25,22 +25,33 @@ export function WheelScroll() {
       });
     }
 
-    function cancelWheelForFragment(event: MouseEvent) {
-      if (lenis?.isScrolling !== "smooth" || event.button !== 0
-        || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    function cancelWheelGlide() {
+      if (lenis?.isScrolling !== "smooth") return;
+      lenis.stop();
+      lenis.start();
+    }
 
+    function cancelWheelForFragment(event: MouseEvent) {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       if (event.target instanceof Element && event.target.closest('a[href^="#"]')) {
-        lenis.stop();
-        lenis.start();
+        cancelWheelGlide();
+      }
+    }
+
+    function cancelWheelForDialog(event: ToggleEvent) {
+      if (event.newState === "open" && event.target instanceof HTMLDialogElement) {
+        cancelWheelGlide();
       }
     }
 
     syncWheel();
     document.addEventListener("click", cancelWheelForFragment, true);
+    document.addEventListener("beforetoggle", cancelWheelForDialog, true);
     preference.addEventListener("change", syncWheel);
 
     return () => {
       document.removeEventListener("click", cancelWheelForFragment, true);
+      document.removeEventListener("beforetoggle", cancelWheelForDialog, true);
       preference.removeEventListener("change", syncWheel);
       lenis?.destroy();
     };

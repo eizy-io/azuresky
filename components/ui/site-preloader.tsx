@@ -12,6 +12,16 @@ export function SitePreloader() {
   const [phase, setPhase] = useState<"loading" | "revealing" | "complete">("loading");
 
   useEffect(() => {
+    if (phase !== "complete") return;
+
+    const { dataset } = document.documentElement;
+    if (dataset.azureLoaderCompletedAt !== undefined) return;
+
+    dataset.azureLoaderCompletedAt = String(performance.now());
+    window.dispatchEvent(new Event("azure:loader-complete"));
+  }, [phase]);
+
+  useEffect(() => {
     const startTime = performance.now();
     const listeners = new AbortController();
     const { signal } = listeners;
