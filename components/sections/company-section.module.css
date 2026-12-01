@@ -6,7 +6,7 @@
   display: grid;
   width: 90%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: clamp(1.75rem, 5vw, 5rem);
   margin-inline: auto;
 }
 
@@ -26,7 +26,7 @@
 
 .intro,
 .overview {
-  max-width: 68ch;
+  max-width: 44ch;
 }
 
 .intro {
@@ -40,25 +40,12 @@
   margin-top: .75rem;
 }
 
-.details {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 1rem;
-  margin-top: clamp(2rem, 6vw, 6rem);
-}
-
 .copy p {
   line-height: 1.55;
 }
 
-.bridge {
-  margin-block-start: 2rem;
-  color: var(--ink);
-  font-weight: 600;
-}
-
 .action {
-  margin-block-start: 1.25rem;
+  margin-block-start: clamp(1.5rem, 3vw, 2.75rem);
   padding: 15px 30px;
   border: 1px solid var(--ink);
   border-radius: 4px;
@@ -78,7 +65,6 @@
 .photo {
   display: grid;
   min-height: 0;
-  padding-block: 5%;
 }
 
 .photoFrame {
@@ -90,23 +76,25 @@
 .photo img {
   display: block;
   width: 100%;
-  height: min(90svh, 68vw);
+  height: auto;
+  aspect-ratio: 5 / 6;
   object-fit: cover;
 }
 
 .gallery {
   display: grid;
+  width: 90%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
-  column-gap: 5vw;
+  gap: clamp(1.25rem, 4vw, 4.5rem);
   margin-block: clamp(36px, 7vw, 116px);
-  padding-inline: 10% 5%;
+  margin-inline: auto;
 }
 
 .galleryFrame {
   width: 100%;
   overflow: hidden;
-  aspect-ratio: 8 / 5;
+  aspect-ratio: 1;
 }
 
 .galleryFrame img {
@@ -116,37 +104,16 @@
   object-fit: cover;
 }
 
-.galleryFrame:last-child {
-  margin-block-start: clamp(5rem, 13vw, 16.25rem);
-}
-
 @media (max-width: 767px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .photo img {
-    height: min(112vw, 72svh);
+    aspect-ratio: 4 / 5;
   }
 
   .gallery {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: clamp(1.5rem, 5vw, 2.75rem);
-    padding-inline: 5%;
-  }
-
-  .galleryFrame {
-    width: min(85%, 29rem);
-  }
-
-  .galleryFrame:last-child {
-    justify-self: end;
-    margin-block-start: 0;
-  }
-}
-
-@media (max-width: 479px) {
-  .details {
     grid-template-columns: minmax(0, 1fr);
   }
 }

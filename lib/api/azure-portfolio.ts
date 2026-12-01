@@ -1,4 +1,12 @@
 import type { AzurePortfolioContent } from "@/types/azure-portfolio";
+import type { LandingImage } from "@/types/landing";
+
+export const technixItParkImage: LandingImage = {
+  src: "/media/builtcon/technix-it-park.webp",
+  alt: "Azure BuiltCon Designs rendering of Technix IT Park at dusk",
+  width: 909,
+  height: 499,
+};
 
 const portfolio: AzurePortfolioContent = {
   title: "Selected design work",
@@ -17,12 +25,7 @@ const portfolio: AzurePortfolioContent = {
     {
       name: "Technix IT Park",
       location: "United Arab Emirates",
-      image: {
-        src: "/media/builtcon/technix-it-park.webp",
-        alt: "Rendering of the glass Technix IT Park buildings beside a reflecting pool at dusk",
-        width: 909,
-        height: 499,
-      },
+      image: technixItParkImage,
     },
     {
       name: "RACU Cultural University",

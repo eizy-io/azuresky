@@ -10,11 +10,6 @@ export function CompanySection({ content }: { content: LandingContent["company"]
           <h2 id="company-title" className={styles.title} data-motion-reveal>{content.heading}</h2>
           <p className={styles.intro}>{content.subheading}</p>
           <p className={styles.overview}>{content.overview}</p>
-          <div className={styles.details} data-motion-stagger>
-            {content.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            <p><strong>Our mission:</strong> {content.mission}</p>
-          </div>
-          <p className={styles.bridge}>{content.bridge}</p>
           <a className={styles.action} href="#services">Explore our services</a>
         </div>
         <div className={styles.photo}>
@@ -26,7 +21,7 @@ export function CompanySection({ content }: { content: LandingContent["company"]
       <div className={styles.gallery}>
         {content.gallery.map((image, index) => (
           <figure className={styles.galleryFrame} key={image.src} data-motion-gallery-reveal={index === 0 ? "down" : "up"}>
-            <Image {...image} alt={image.alt} sizes="(max-width: 767px) 77vw, 40vw" />
+            <Image {...image} alt={image.alt} sizes="(max-width: 767px) 90vw, 44vw" />
           </figure>
         ))}
       </div>

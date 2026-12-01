@@ -55,7 +55,7 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
         <section className={styles.block} id="latitude-floor-plans" aria-labelledby="latitude-plans-title">
           <header className={styles.blockHeading} data-motion-reveal>
             <h3 id="latitude-plans-title">Homes &amp; floor plans</h3>
-            <p>Explore the site layout and compare floor plans for the apartments, villas and duplex row houses.</p>
+            <p>Compare layouts and built-up areas.</p>
           </header>
 
           <div className={styles.split}>
@@ -95,7 +95,7 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
         <div className={styles.wrap}>
           <header className={styles.blockHeading} data-motion-reveal>
             <h3 id="latitude-amenities-title">Amenities</h3>
-            <p>Discover the clubhouse, outdoor spaces and shared facilities featured in the project brochure.</p>
+            <p>Clubhouse, outdoor spaces and shared facilities.</p>
           </header>
 
           <div className={styles.split}>

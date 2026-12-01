@@ -6,42 +6,42 @@ const lifecycle: AzureLifecycleContent = {
   stages: [
     {
       title: "Concept & Opportunity Identification",
-      description: "Understanding the client’s vision, project objectives, land availability, investment capacity and development opportunities.",
+      description: "Define the project goals, site, budget and development opportunities.",
     },
     {
       title: "Feasibility & Strategic Planning",
-      description: "Market research, technical feasibility, financial viability, site analysis and project development strategy.",
+      description: "Assess the market, site, technical feasibility and financial viability.",
     },
     {
       title: "Legal & Regulatory Structuring",
-      description: "Land due diligence, legal documentation, ownership verification, regulatory mapping and approval requirements.",
+      description: "Review land title, legal documents and approval requirements.",
     },
     {
       title: "Architecture & Engineering",
-      description: "Master planning, architectural concepts, engineering design, drawings, BOQs and technical specifications.",
+      description: "Develop the master plan, engineering designs, drawings and specifications.",
     },
     {
       title: "Financial & Investment Planning",
-      description: "Project cost estimation, financial models, investor documentation, funding strategy and partnership structuring.",
+      description: "Estimate costs, plan funding and structure investment partnerships.",
     },
     {
       title: "Approvals & Execution",
-      description: "Government submissions, contractor selection, procurement, construction management, quality monitoring and project coordination.",
+      description: "Coordinate approvals, contractors, procurement and construction quality.",
     },
     {
       title: "Completion & Handover",
-      description: "Testing, commissioning, statutory completion documentation, operational readiness and final project handover.",
+      description: "Complete testing, commissioning, statutory paperwork and handover.",
     },
   ],
   conclusion: "One coordinated team. One integrated project strategy. Complete lifecycle support",
   contact: {
     title: "Let’s Turn Your Vision Into Reality.",
-    description: "Have a project, land asset, investment opportunity or development proposal? Partner with us to plan, structure and execute it.",
+    description: "Tell us about your site, development idea or investment proposal.",
     image: {
-      src: "/media/azure-infrastructure.webp",
-      alt: "Concept rendering of a concrete and glass technology campus at dusk",
-      width: 1536,
-      height: 1024,
+      src: "/media/latitude/contact-exterior.webp",
+      alt: "Evening rendering of the commercial frontage at Latitude Wayanad",
+      width: 1350,
+      height: 1350,
     },
   },
 };

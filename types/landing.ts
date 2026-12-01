@@ -36,9 +36,6 @@ export interface LandingContent {
     heading: string;
     subheading: string;
     overview: string;
-    bridge: string;
-    paragraphs: readonly string[];
-    mission: string;
     image: LandingImage;
     gallery: readonly [LandingImage, LandingImage];
   };

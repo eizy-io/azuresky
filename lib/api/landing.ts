@@ -1,25 +1,5 @@
-import type { LandingContent, LandingImage } from "@/types/landing";
-
-const campus: LandingImage = {
-  src: "/media/azure-campus.webp",
-  alt: "Concept image of a landscaped campus courtyard with a sandstone and glass facade",
-  width: 1024,
-  height: 1536,
-};
-
-const infrastructure: LandingImage = {
-  src: "/media/azure-infrastructure.webp",
-  alt: "Concept image of a technology campus beside road infrastructure at dusk",
-  width: 1536,
-  height: 1024,
-};
-
-const studio: LandingImage = {
-  src: "/media/azure-studio.webp",
-  alt: "An architectural scale model and drawings on a planning table",
-  width: 1536,
-  height: 1024,
-};
+import type { LandingContent } from "@/types/landing";
+import { technixItParkImage } from "./azure-portfolio";
 
 const landingContent: LandingContent = {
   navigation: {
@@ -46,45 +26,59 @@ const landingContent: LandingContent = {
     headline: ["Complete Project", "Consultancy &", "Development Solutions"],
     tagline: "From Vision to Execution. One Partner for Every Stage.",
     background: {
-      src: "/media/azure-hero.webp",
-      alt: "Concept image of a waterfront business district and an illuminated tower at blue hour",
-      width: 1536,
-      height: 1024,
+      src: "/media/latitude/hero-villas.webp",
+      alt: "Latitude Wayanad villa frontage at dusk, rendered for the project brochure",
+      width: 2160,
+      height: 1100,
     },
     mobileBackground: {
-      src: "/media/azure-hero-mobile.webp",
-      alt: "Concept image of an illuminated waterfront office tower at dusk",
-      width: 596,
-      height: 1024,
+      src: "/media/latitude/hero-villas-mobile.webp",
+      alt: "Latitude Wayanad villa frontage at dusk, rendered for the project brochure",
+      width: 820,
+      height: 1100,
     },
     slides: [
       {
         title: "Your Complete Partner for Projects, Infrastructure, Architecture, Construction & Development.",
-        image: { ...campus, src: "/media/azure-campus-feature.webp", width: 960, height: 520 },
+        image: {
+          src: "/media/latitude/aerial.webp",
+          alt: "Aerial rendering of Latitude Wayanad surrounded by forest",
+          width: 2200,
+          height: 1279,
+        },
         href: "#about",
       },
       {
         title: "One coordinated team. One integrated project strategy.",
-        image: infrastructure,
+        image: technixItParkImage,
         href: "#process",
       },
     ],
   },
   company: {
     heading: "We Build More Than Projects. We Build Possibilities.",
-    subheading: "We transform complex ideas into structured, feasible and executable projects.",
-    overview:
-      "We are a multidisciplinary project consultancy and development organisation providing integrated professional services across infrastructure, real estate, construction, architecture, engineering, legal coordination, project management, investment advisory and government liaison.",
-    bridge: "One destination for every project requirement.",
-    paragraphs: [
-      "Our approach brings together technical experts, architects, engineers, legal professionals, financial consultants, project managers and implementation partners under one coordinated platform.",
-      "Whether it is a real estate development, tourism destination, industrial facility, AI data centre, commercial complex, institutional campus or large infrastructure development, we provide end-to-end support throughout the project lifecycle.",
-      "From initial concepts and feasibility studies to legal documentation, government approvals, architectural design, investment planning and construction execution, we provide integrated solutions for complex developments.",
+    subheading: "We guide real estate and infrastructure projects from feasibility to construction.",
+    overview: "Our team brings together planning, design, engineering, approvals and delivery.",
+    image: {
+      src: "/media/latitude/about-interior.webp",
+      alt: "Covered terrace with timber seating overlooking woodland at Latitude Wayanad",
+      width: 1050,
+      height: 1460,
+    },
+    gallery: [
+      {
+        src: "/media/latitude/gallery-villa.webp",
+        alt: "Latitude Wayanad villa frontage with timber screens and private entrances",
+        width: 1440,
+        height: 1440,
+      },
+      {
+        src: "/media/latitude/gallery-clubhouse.webp",
+        alt: "Latitude Wayanad clubhouse exterior with timber and glass details",
+        width: 1440,
+        height: 1440,
+      },
     ],
-    mission:
-      "To simplify complex developments through professional planning, multidisciplinary expertise, strategic partnerships and efficient execution.",
-    image: campus,
-    gallery: [studio, infrastructure],
   },
 };
 

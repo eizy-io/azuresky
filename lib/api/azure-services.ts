@@ -32,10 +32,10 @@ const azureServices: AzureServicesContent = {
     },
   ],
   image: {
-    src: "/media/azure-studio.webp",
-    alt: "Architectural scale model and drawings on a project planning table",
-    width: 1536,
-    height: 1024,
+    src: "/media/latitude/clubhouse.webp",
+    alt: "Exterior rendering of the Latitude Wayanad clubhouse",
+    width: 1440,
+    height: 1278,
   },
   services: [
     {

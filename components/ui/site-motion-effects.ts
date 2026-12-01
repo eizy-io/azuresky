@@ -55,21 +55,29 @@ function parallaxOnScroll(viewport: HTMLElement) {
 }
 
 function openGalleryFrame(frame: HTMLElement) {
-  if (frame.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+  const { top, height } = frame.getBoundingClientRect();
+  if (top + height / 2 <= window.innerHeight * 0.84) return;
 
   const opensUp = frame.dataset.motionGalleryReveal === "up";
-  const clipped = opensUp ? "inset(35% 0% 0% 0%)" : "inset(0% 0% 35% 0%)";
+  const clipped = opensUp ? "inset(50% 0% 0% 0%)" : "inset(0% 0% 50% 0%)";
+  const image = frame.querySelector("img");
 
-  gsap.fromTo(frame, { clipPath: clipped }, {
-    clipPath: "inset(0% 0% 0% 0%)",
-    ease: "sine.inOut",
+  const reveal = gsap.timeline({
+    defaults: { duration: 1.4, ease: "sine.inOut" },
     scrollTrigger: {
       trigger: frame,
-      start: opensUp ? "clamp(center 96%)" : "clamp(top 94%)",
-      end: opensUp ? "clamp(center 43%)" : "clamp(top 41%)",
-      scrub: 0.85,
+      start: "center 84%",
+      once: true,
     },
-  });
+  }).fromTo(frame, { clipPath: clipped }, { clipPath: "inset(0% 0% 0% 0%)" });
+
+  if (image) {
+    reveal.fromTo(image, { yPercent: opensUp ? 4 : 2, scale: opensUp ? 1.1 : 1.06 }, {
+      yPercent: 0,
+      scale: 1,
+      clearProps: "transform",
+    }, 0);
+  }
 }
 
 function revealFoliage(figure: HTMLElement) {
