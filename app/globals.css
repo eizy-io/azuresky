@@ -33,10 +33,6 @@ html {
   scroll-padding-top: 60px;
 }
 
-html:has(dialog[data-orbis-popup][open]) {
-  overflow: hidden;
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
