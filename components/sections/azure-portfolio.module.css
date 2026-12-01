@@ -1,0 +1,77 @@
+.section {
+  padding-block: clamp(4.5rem, 9vw, 9rem);
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.shell {
+  width: min(90%, 90rem);
+  margin-inline: auto;
+}
+
+.header {
+  display: grid;
+  gap: 0.75rem 2rem;
+  margin-block-end: clamp(2rem, 4.8vw, 4rem);
+}
+
+.title {
+  font-size: clamp(2.5rem, 5.1vw, 4.75rem);
+  font-weight: 400;
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+}
+
+.attribution,
+.caption p {
+  color: var(--body-ink);
+  line-height: 1.5;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 4vw, 3.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.caption {
+  display: grid;
+  gap: 0.3rem;
+  margin-block-start: 0.9rem;
+  padding-block-start: 0.9rem;
+  border-block-start: 1px solid #dce0df;
+}
+
+.caption h3 {
+  font-size: clamp(1.15rem, 1.75vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+
+@media (min-width: 48rem) {
+  .header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .attribution {
+    padding-block-end: 0.25rem;
+  }
+
+  .projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+}

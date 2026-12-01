@@ -1,0 +1,173 @@
+import Image, { getImageProps } from "next/image";
+import type { AzureLatitudeContent } from "@/types/azure-latitude";
+import styles from "./azure-latitude.module.css";
+
+const formatArea = new Intl.NumberFormat("en-IN");
+const halfWidth = "(max-width: 760px) 90vw, (max-width: 1600px) 44vw, 700px";
+
+export function AzureLatitude({ content }: { readonly content: AzureLatitudeContent }) {
+  const { title, place, overview, homes, images, plans, amenities, location } = content;
+  const { props: mobileExterior } = getImageProps({ ...images.exteriorMobile, sizes: "90vw" });
+
+  return (
+    <section className={styles.project} id="latitude" aria-labelledby="latitude-title">
+      <div className={styles.wrap}>
+        <header className={styles.intro}>
+          <div data-motion-reveal>
+            <p className={styles.place}>{place}</p>
+            <h2 className={styles.title} id="latitude-title">{title}</h2>
+          </div>
+          <div className={styles.introCopy} data-motion-reveal>
+            <p>{overview}</p>
+            <nav className={styles.quickLinks} aria-label="Latitude project sections">
+              <a href="#latitude-floor-plans">Floor plans</a>
+              <a href="#latitude-amenities">Amenities</a>
+              <a href="#latitude-location">Location</a>
+            </nav>
+          </div>
+        </header>
+
+        <figure>
+          <div className={`${styles.photo} ${styles.cover}`} data-motion-parallax>
+            <Image {...images.aerial} alt={images.aerial.alt} sizes="(max-width: 1600px) 90vw, 1440px" />
+          </div>
+          <figcaption className={styles.caption}>Aerial render from the project brochure</figcaption>
+        </figure>
+
+        <dl className={styles.homes} data-motion-stagger>
+          {homes.map(({ count, label }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{count}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <section className={styles.block} id="latitude-floor-plans" aria-labelledby="latitude-plans-title">
+          <header className={styles.blockHeading} data-motion-reveal>
+            <h3 id="latitude-plans-title">Homes &amp; floor plans</h3>
+            <p>Explore the site layout and compare floor plans for the apartments, villas and duplex row houses.</p>
+          </header>
+
+          <div className={styles.split}>
+            <figure className={styles.masterPlan}>
+              <Image {...images.masterPlan} alt={images.masterPlan.alt} sizes={halfWidth} />
+              <figcaption className={styles.planCaption}>
+                <span>Master plan</span>
+                <a className={styles.textLink} href={images.masterPlan.src}>
+                  Open full-size master plan<span aria-hidden="true">↗</span>
+                </a>
+              </figcaption>
+            </figure>
+
+            <div className={styles.disclosures}>
+              {plans.map(({ id, label, builtUpSqFt, carpetSqFt, image }) => (
+                <details key={id} className={styles.disclosure} data-motion-disclosure>
+                  <summary>
+                    <span>{label}</span>
+                    <span className={styles.planMeasure}>{formatArea.format(builtUpSqFt)} sq&nbsp;ft <span>built-up</span></span>
+                    <span className={styles.indicator} aria-hidden="true" />
+                  </summary>
+                  <div className={styles.planBody} data-motion-details>
+                    <p className={styles.planArea}>Carpet area <strong>{formatArea.format(carpetSqFt)} sq&nbsp;ft</strong></p>
+                    <Image {...image} alt={image.alt} sizes={halfWidth} />
+                    <a className={styles.textLink} href={image.src} aria-label={`Open full-size plan for ${label}`}>
+                      Open full-size plan<span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section className={styles.amenities} id="latitude-amenities" aria-labelledby="latitude-amenities-title">
+        <div className={styles.wrap}>
+          <header className={styles.blockHeading} data-motion-reveal>
+            <h3 id="latitude-amenities-title">Amenities</h3>
+            <p>Discover the clubhouse, outdoor spaces and shared facilities featured in the project brochure.</p>
+          </header>
+
+          <div className={styles.split}>
+            <figure>
+              <div className={`${styles.photo} ${styles.pool}`} data-motion-parallax>
+                <Image {...images.pool} alt={images.pool.alt} sizes={halfWidth} />
+              </div>
+              <figcaption className={styles.caption}>Infinity pool and landscaped terrace</figcaption>
+            </figure>
+
+            <div className={styles.disclosures}>
+              {amenities.map(({ title, items }, index) => (
+                <details key={title} className={styles.disclosure} open={index === 0} data-motion-disclosure>
+                  <summary>
+                    <span>{title}</span>
+                    <span className={styles.indicator} aria-hidden="true" />
+                  </summary>
+                  <ul className={styles.amenityList} data-motion-details>
+                    {items.map((item) => <li key={item}>{item}</li>)}
+                  </ul>
+                </details>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className={styles.wrap}>
+        <section className={styles.block} aria-labelledby="latitude-gallery-title">
+          <header className={styles.blockHeading} data-motion-reveal>
+            <h3 id="latitude-gallery-title">Architecture &amp; construction</h3>
+          </header>
+          <div className={styles.gallery}>
+            <figure>
+              <picture className={`${styles.photo} ${styles.exterior}`}>
+                <source media="(max-width: 479px)" srcSet={mobileExterior.srcSet} sizes={mobileExterior.sizes} />
+                <Image {...images.exterior} alt={images.exterior.alt} sizes={halfWidth} />
+              </picture>
+              <figcaption className={styles.caption}>Main building exterior render</figcaption>
+            </figure>
+            <figure>
+              <div className={`${styles.photo} ${styles.villa}`}>
+                <Image {...images.villa} alt={images.villa.alt} sizes={halfWidth} />
+              </div>
+              <figcaption className={styles.caption}>Villa frontage render</figcaption>
+            </figure>
+            <figure>
+              <div className={`${styles.photo} ${styles.clubhouse}`}>
+                <Image {...images.clubhouse} alt={images.clubhouse.alt} sizes={halfWidth} />
+              </div>
+              <figcaption className={styles.caption}>Clubhouse exterior render</figcaption>
+            </figure>
+            <figure>
+              <div className={styles.photo}>
+                <Image {...images.construction} alt={images.construction.alt} sizes={halfWidth} />
+              </div>
+              <figcaption className={styles.caption}>Construction photograph from the Azure BuiltCon Designs portfolio</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section className={`${styles.block} ${styles.location}`} id="latitude-location" aria-labelledby="latitude-location-title">
+          <div className={styles.locationCopy} data-motion-reveal>
+            <h3 id="latitude-location-title">Location</h3>
+            <p className={styles.locationAddress}>{location.address}</p>
+            <a className={styles.directions} href={location.directionsUrl}>
+              Get directions<span aria-hidden="true">↗</span>
+            </a>
+            <div className={styles.landmarks}>
+              <h4>Nearby landmarks</h4>
+              <ul>
+                {location.landmarks.map((landmark) => <li key={landmark}>{landmark}</li>)}
+              </ul>
+            </div>
+          </div>
+          <figure className={styles.map}>
+            <Image {...location.mapImage} alt={location.mapImage.alt} sizes={halfWidth} />
+            <figcaption className={styles.caption}>Project location map from the brochure</figcaption>
+          </figure>
+        </section>
+      </div>
+    </section>
+  );
+}

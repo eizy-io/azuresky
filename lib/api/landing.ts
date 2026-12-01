@@ -33,6 +33,7 @@ const landingContent: LandingContent = {
     links: [
       { label: "Home", href: "#home" },
       { label: "About", href: "#about" },
+      { label: "Latitude", href: "#latitude" },
       { label: "Services", href: "#services" },
       { label: "Process", href: "#process" },
       { label: "Contact", href: "#contact" },
@@ -58,7 +59,7 @@ const landingContent: LandingContent = {
     },
     slides: [
       {
-        title: "Your Complete Partner for Projects, Infrastructure, Architecture & Development.",
+        title: "Your Complete Partner for Projects, Infrastructure, Architecture, Construction & Development.",
         image: { ...campus, src: "/media/azure-campus-feature.webp", width: 960, height: 520 },
         href: "#about",
       },
