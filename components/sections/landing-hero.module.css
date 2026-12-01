@@ -11,7 +11,7 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg, rgb(13 26 41 / 76%), rgb(13 26 41 / 55%) 42%, rgb(13 26 41 / 12%) 85%);
+  background: linear-gradient(90deg, rgb(8 21 21 / 69%), rgb(8 21 21 / 46%) 42%, transparent 88%);
   content: "";
 }
 
@@ -202,6 +202,7 @@
 
   .tagline {
     max-width: 42ch;
+    text-wrap: balance;
   }
 }
 
@@ -211,7 +212,7 @@
   }
 
   .hero::before {
-    background: linear-gradient(90deg, rgb(13 26 41 / 70%), rgb(13 26 41 / 38%));
+    background: linear-gradient(135deg, rgb(8 21 21 / 68%), rgb(8 21 21 / 43%) 52%, rgb(8 21 21 / 15%));
   }
 
   .picture {

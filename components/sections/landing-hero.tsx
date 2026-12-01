@@ -9,7 +9,11 @@ export function LandingHero({ content }: { content: LandingContent["hero"] }) {
   return (
     <section id="home" className={styles.hero} aria-labelledby="landing-title">
       <picture className={styles.picture}>
-        <source media="(max-width: 479px)" srcSet={mobile.srcSet} sizes={mobile.sizes} />
+        <source
+          media="(max-width: 479px), (max-width: 900px) and (orientation: portrait)"
+          srcSet={mobile.srcSet}
+          sizes={mobile.sizes}
+        />
         <Image
           {...content.background}
           alt={content.background.alt}
@@ -31,8 +35,8 @@ export function LandingHero({ content }: { content: LandingContent["hero"] }) {
           </h1>
           <p className={styles.tagline}>{content.tagline}</p>
           <div className={styles.actions}>
-            <a className={`${styles.actionButton} ${styles.primaryAction}`} href="#project-brief">
-              Start a project
+            <a className={`${styles.actionButton} ${styles.primaryAction}`} href="#contact">
+              Contact us
               <span className={styles.actionArrow} aria-hidden="true" />
             </a>
             <a className={`${styles.actionButton} ${styles.secondaryAction}`} href="#services">

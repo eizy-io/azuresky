@@ -92,6 +92,7 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
       </div>
 
       <section className={styles.amenities} id="latitude-amenities" aria-labelledby="latitude-amenities-title">
+        <Image {...images.amenitiesBackdrop} alt="" className={styles.amenitiesBackdrop} sizes="100vw" />
         <div className={styles.wrap}>
           <header className={styles.blockHeading} data-motion-reveal>
             <h3 id="latitude-amenities-title">Amenities</h3>

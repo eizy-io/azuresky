@@ -199,6 +199,10 @@
     padding: 12px 12px 8px 5%;
   }
 
+  .copy h2 {
+    font-size: clamp(1.4rem, 3.7vw, 2.3rem);
+  }
+
   .media {
     padding: 1svh 1svh 1svh 5%;
   }

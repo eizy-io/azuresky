@@ -85,10 +85,6 @@
   height: 7rem;
 }
 
-.sectionPreloader .progress {
-  inset-block-start: calc(50% + 4rem);
-}
-
 .artwork {
   position: absolute;
   inset: 0;
@@ -139,23 +135,6 @@
   animation: announce-mark 480ms var(--motion-ease, cubic-bezier(.165, .84, .44, 1)) backwards;
 }
 
-.progress {
-  position: absolute;
-  inset-block-start: calc(50% + clamp(3.75rem, 16svh, 7.7rem));
-  inline-size: clamp(3.75rem, 13vw, 8rem);
-  block-size: 1px;
-  background: rgb(230 203 150 / 25%);
-}
-
-.progress::after {
-  position: absolute;
-  inset: 0;
-  background: var(--loader-rule);
-  transform-origin: left;
-  animation: draw-rule 500ms var(--motion-ease, cubic-bezier(.165, .84, .44, 1)) both;
-  content: "";
-}
-
 .status {
   position: absolute;
   inset-block-end: max(1.5rem, env(safe-area-inset-bottom));
@@ -182,11 +161,6 @@
   }
 }
 
-@keyframes draw-rule {
-  from { transform: scaleX(.12); }
-  to { transform: scaleX(1); }
-}
-
 @keyframes release-overlay {
   to {
     opacity: 0;
@@ -197,10 +171,6 @@
 @media (prefers-reduced-motion: reduce), (scripting: none) {
   .entry {
     display: none;
-  }
-
-  .progress::after {
-    animation: none;
   }
 }
 

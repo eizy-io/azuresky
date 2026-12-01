@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ProjectBrief } from "@/components/ui/project-brief";
 import type { AzureLifecycleContent } from "@/types/azure-lifecycle";
 import styles from "./azure-lifecycle.module.css";
 
@@ -33,8 +32,8 @@ export function AzureLifecycle({ content }: { readonly content: AzureLifecycleCo
         <div className={styles.contactCopy} data-motion-reveal>
           <h2 id="contact-title" className={styles.contactTitle}>{contact.title}</h2>
           <p>{contact.description}</p>
-          <a className={styles.contactLink} href="#project-brief">
-            Start a project
+          <a className={styles.contactLink} href="#footer">
+            Find us
             <span className={styles.arrow} aria-hidden="true" />
           </a>
         </div>
@@ -47,7 +46,6 @@ export function AzureLifecycle({ content }: { readonly content: AzureLifecycleCo
           sizes="(max-width: 767px) 90vw, 43vw"
         />
       </section>
-      <ProjectBrief />
     </>
   );
 }

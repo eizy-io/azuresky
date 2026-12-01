@@ -79,16 +79,6 @@
   display: none;
 }
 
-.scrollProgress {
-  position: absolute;
-  inset: auto 0 0;
-  height: 2px;
-  pointer-events: none;
-  background: #aa8550;
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
 @media (max-width: 991px) {
   .desktopNav {
     display: none;
@@ -149,9 +139,5 @@
 @media (prefers-reduced-motion: reduce) {
   .header {
     transition: none;
-  }
-
-  .scrollProgress {
-    display: none;
   }
 }

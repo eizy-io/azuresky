@@ -20,7 +20,6 @@ export function PreloaderArtwork() {
         unoptimized
         className={styles.logo}
       />
-      <div className={styles.progress} />
     </div>
   );
 }

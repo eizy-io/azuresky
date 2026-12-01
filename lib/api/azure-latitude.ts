@@ -33,6 +33,7 @@ const latitude: AzureLatitudeContent = {
       "Front elevation rendering of Latitude Wayanad at dusk",
       960, 1389,
     ),
+    amenitiesBackdrop: latitudeImage("amenities-forest.webp", "", 1600, 925),
     pool: latitudeImage(
       "pool.webp",
       "Rendering of Latitude’s infinity pool and landscaped terrace",

@@ -25,8 +25,8 @@ export function AzureFooter({
           </picture>
           <div className={styles.invitationCopy}>
             <h2 id="footer-invitation-title">Let’s build your next project.</h2>
-            <a href="#project-brief" className={styles.start}>
-              Start a project <span className={styles.arrow} aria-hidden="true" />
+            <a href="#contact" className={styles.start}>
+              Contact us <span className={styles.arrow} aria-hidden="true" />
             </a>
           </div>
         </div>

@@ -9,7 +9,6 @@ import styles from "./site-header.module.css";
 export function SiteHeader({ content }: { content: LandingContent["navigation"] }) {
   const [onHero, setOnHero] = useState(true);
   const menu = useRef<HTMLDetailsElement>(null);
-  const scrollProgress = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const transitionPoint = document.getElementById("header-transition-point");
@@ -21,34 +20,6 @@ export function SiteHeader({ content }: { content: LandingContent["navigation"] 
     );
     observer.observe(transitionPoint);
     return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const track = scrollProgress.current;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!track) return;
-
-    let disposed = false;
-    let unsubscribe: (() => void) | undefined;
-
-    const start = () => {
-      if (reducedMotion.matches) return;
-      void import("framer-motion/dom").then(({ scroll }) => {
-        if (disposed) return;
-        unsubscribe = scroll((progress) => {
-          track.style.transform = "scaleX(" + progress + ")";
-        });
-      }).catch(() => undefined);
-    };
-
-    if (window.scrollY > 0) start();
-    else window.addEventListener("scroll", start, { once: true, passive: true });
-
-    return () => {
-      disposed = true;
-      window.removeEventListener("scroll", start);
-      unsubscribe?.();
-    };
   }, []);
 
   function dismissMenu(event: KeyboardEvent<HTMLDetailsElement>) {
@@ -81,7 +52,6 @@ export function SiteHeader({ content }: { content: LandingContent["navigation"] 
           </nav>
         </details>
       </div>
-      <span aria-hidden="true" className={styles.scrollProgress} ref={scrollProgress} />
     </header>
   );
 }
