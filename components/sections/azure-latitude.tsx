@@ -1,5 +1,6 @@
 import Image, { getImageProps } from "next/image";
 import backdropStyles from "@/components/ui/forest-backdrop.module.css";
+import { LatitudeRouteMap } from "@/components/ui/latitude-route-map";
 import type { AzureLatitudeContent } from "@/types/azure-latitude";
 import styles from "./azure-latitude.module.css";
 
@@ -182,10 +183,7 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
               </ul>
             </div>
           </div>
-          <figure className={styles.map}>
-            <Image {...location.mapImage} alt={location.mapImage.alt} sizes={halfWidth} />
-            <figcaption className={styles.caption}>Project location map from the brochure</figcaption>
-          </figure>
+          <LatitudeRouteMap image={location.mapImage} />
         </section>
       </div>
     </section>

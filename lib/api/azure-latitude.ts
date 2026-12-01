@@ -168,7 +168,7 @@ const latitude: AzureLatitudeContent = {
     directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=11.819361%2C76.018444",
     mapImage: latitudeImage(
       "location-map.webp",
-      "Brochure map marking Latitude Wayanad and the approach from Mananthavady",
+      "Map showing the route from Mananthavady to Latitude Wayanad, marked Azure Sky",
       1400, 1450,
     ),
     landmarks: [

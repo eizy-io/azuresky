@@ -1,0 +1,59 @@
+.map {
+  position: relative;
+  width: 100%;
+  max-width: 42rem;
+  min-width: 0;
+  justify-self: end;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #d4d6ce;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: grayscale(0.65) contrast(1.45) brightness(1.25) sepia(0.08);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.route {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.routeEdge {
+  stroke: #173529;
+  stroke-width: 7;
+}
+
+.routeLine {
+  stroke: #efd08b;
+  stroke-width: 2.8;
+}
+
+.destinationHalo {
+  stroke: #eec372;
+  stroke-width: 6;
+  opacity: 0.52;
+}
+
+.destinationRing {
+  stroke: #fff1c8;
+  stroke-width: 2.5;
+}
+
+@media (max-width: 760px) {
+  .map {
+    justify-self: center;
+  }
+}

@@ -7,6 +7,7 @@ const motionSelectors = [
   "[data-motion-parallax]",
   "[data-motion-gallery-reveal]",
   "[data-motion-foliage]",
+  "[data-motion-location-map]",
   "[data-motion-disclosure]",
   "[data-footer-reveal]",
 ].join(", ");
@@ -98,6 +99,20 @@ function revealFoliage(figure: HTMLElement) {
   });
 }
 
+function drawLocationRoute(map: HTMLElement) {
+  const route = map.querySelector<SVGGElement>("[data-location-route]");
+  const halo = map.querySelector<SVGCircleElement>("[data-location-halo]");
+  if (!route || !halo) return;
+
+  gsap.timeline({
+    scrollTrigger: { trigger: map, start: "clamp(80% 90%)", once: true },
+  })
+    .fromTo(route, { strokeDashoffset: 1 }, { strokeDashoffset: 0, autoRound: false, duration: 1.65, ease: "sine.inOut" })
+    .fromTo(halo, { scale: 0.8, opacity: 0.15, transformOrigin: "center" }, {
+      scale: 1, opacity: 0.52, duration: 0.45, ease: "power2.out",
+    }, "-=0.1");
+}
+
 function animateDisclosure(details: HTMLDetailsElement, context: gsap.Context) {
   const content = details.querySelector("[data-motion-details]");
   if (!content) return;
@@ -154,6 +169,7 @@ function registerElement(element: HTMLElement) {
     if (element.hasAttribute("data-motion-parallax")) parallaxOnScroll(element);
     if (element.hasAttribute("data-motion-gallery-reveal")) openGalleryFrame(element);
     if (element.hasAttribute("data-motion-foliage")) revealFoliage(element);
+    if (element.hasAttribute("data-motion-location-map")) drawLocationRoute(element);
     if (element.hasAttribute("data-footer-reveal")) uncoverFooter(element);
     if (element instanceof HTMLDetailsElement && element.hasAttribute("data-motion-disclosure")) {
       return animateDisclosure(element, context);

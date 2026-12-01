@@ -180,14 +180,12 @@
   gap: clamp(1.5rem, 4vw, 4.5rem);
 }
 
-.masterPlan,
-.map {
+.masterPlan {
   min-width: 0;
 }
 
 .masterPlan img,
-.planBody img,
-.map img {
+.planBody img {
   display: block;
   width: 100%;
   height: auto;
@@ -387,11 +385,6 @@
 
 .landmarks ul {
   color: var(--project-muted);
-}
-
-.map img {
-  max-height: 40rem;
-  object-fit: contain;
 }
 
 @media (max-width: 760px) {
