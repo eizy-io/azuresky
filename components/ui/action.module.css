@@ -1,0 +1,174 @@
+.action {
+  --action-pine: #233b30;
+  --action-sand: var(--accent, #efdcb5);
+  --action-paper: var(--paper, #fff);
+  --action-ink: var(--action-pine);
+  --action-border: #7b897e;
+  --action-base: transparent;
+  --action-circle: var(--action-pine);
+  --action-arrow: var(--action-paper);
+  --action-sweep: var(--action-pine);
+  --action-sweep-ink: var(--action-paper);
+  --action-sweep-arrow: var(--action-sand);
+  --action-circle-size: 2rem;
+  --action-inset: .25rem;
+  --action-origin: calc(100% - var(--action-inset) - var(--action-circle-size) / 2);
+  --action-ease: var(--motion-ease, cubic-bezier(.165, .84, .44, 1));
+
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  box-sizing: border-box;
+  min-block-size: 46px;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(.5rem, 1.5vw, 1.15rem);
+  padding: var(--action-inset) var(--action-inset) var(--action-inset) clamp(.8rem, 2vw, 1.125rem);
+  overflow: hidden;
+  border: 1px solid var(--action-border);
+  border-radius: 999px;
+  background: var(--action-base);
+  color: var(--action-ink);
+  cursor: pointer;
+  font: 550 .875rem/1.2 var(--body-font, Sora, Arial, sans-serif);
+  text-align: start;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+
+.action[data-action-tone="dark"],
+.action[data-action-tone="light"] {
+  --action-ink: var(--action-paper);
+  --action-circle: var(--action-sand);
+  --action-arrow: var(--action-pine);
+  --action-sweep: var(--action-sand);
+  --action-sweep-ink: var(--action-pine);
+  --action-sweep-arrow: var(--action-pine);
+}
+
+.action[data-action-tone="dark"] {
+  --action-border: var(--action-pine);
+  --action-base: var(--action-pine);
+}
+
+.action[data-action-tone="light"] {
+  --action-border: rgb(255 255 255 / 75%);
+  --action-base: rgb(13 29 24 / 70%);
+}
+
+.action[data-action-tone="sand"] {
+  --action-border: var(--action-sand);
+  --action-base: var(--action-sand);
+  --action-arrow: var(--action-sand);
+}
+
+.action:is([data-action-tone="light"], [data-action-tone="sand"]):focus-visible {
+  outline-color: var(--action-sand);
+}
+
+.action[data-icon-only] {
+  --action-origin: 50%;
+
+  min-inline-size: 46px;
+  justify-content: center;
+  padding: var(--action-inset);
+  aspect-ratio: 1;
+}
+
+.action::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--action-circle);
+  content: "";
+  clip-path: circle(var(--action-radius, calc(var(--action-circle-size) / 2)) at var(--action-origin) 50%);
+}
+
+.label {
+  display: grid;
+  min-inline-size: 0;
+  overflow: clip;
+}
+
+.label > span {
+  grid-area: 1 / 1;
+  overflow-wrap: anywhere;
+  transform: translateY(var(--action-label-y, 0%));
+}
+
+.label > span[aria-hidden] {
+  color: var(--action-sweep-ink);
+  transform: translateY(calc(112% + var(--action-label-y, 0%)));
+}
+
+.icon {
+  display: grid;
+  inline-size: var(--action-circle-size);
+  block-size: var(--action-circle-size);
+  flex: none;
+  place-items: center;
+  color: var(--action-arrow);
+  pointer-events: none;
+}
+
+.icon[data-direction="up-right"] {
+  transform: rotate(-45deg);
+}
+
+.icon[data-direction="up"] {
+  transform: rotate(-90deg);
+}
+
+.icon svg {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  transform: translateX(var(--action-arrow-x, 0%));
+}
+
+.action:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.action:not(:disabled):is(:active, :focus-visible) {
+  --action-border: var(--action-sweep);
+  --action-circle: var(--action-sweep);
+  --action-radius: 145%;
+  --action-label-y: -112%;
+  --action-arrow: var(--action-sweep-arrow);
+  --action-arrow-x: 9%;
+}
+
+@media (hover: hover) {
+  .action:not(:disabled):hover {
+    --action-border: var(--action-sweep);
+    --action-circle: var(--action-sweep);
+    --action-radius: 145%;
+    --action-label-y: -112%;
+    --action-arrow: var(--action-sweep-arrow);
+    --action-arrow-x: 9%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .action {
+    transition: border-color 330ms var(--action-ease);
+  }
+
+  .action::before {
+    transition: background-color 330ms var(--action-ease), clip-path 520ms var(--action-ease);
+  }
+
+  .label > span {
+    transition: transform 330ms var(--action-ease);
+  }
+
+  .icon {
+    transition: color 250ms var(--action-ease);
+  }
+
+  .icon svg {
+    transition: transform 330ms var(--action-ease);
+  }
+}

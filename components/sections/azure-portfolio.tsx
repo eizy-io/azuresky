@@ -6,8 +6,8 @@ export function AzurePortfolio({ content }: { readonly content: AzurePortfolioCo
   return (
     <section id="selected-design-work" className={styles.section} aria-labelledby="portfolio-title">
       <div className={styles.shell}>
-        <header className={styles.header} data-motion-reveal>
-          <h2 id="portfolio-title" className={styles.title}>{content.title}</h2>
+        <header className={styles.header}>
+          <h2 id="portfolio-title" className={styles.title} data-motion-text>{content.title}</h2>
           <p className={styles.attribution}>{content.attribution}</p>
         </header>
         <ul className={styles.projects} role="list" data-motion-stagger>

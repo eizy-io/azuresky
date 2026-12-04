@@ -1,8 +1,8 @@
 import type { AzureLifecycleContent } from "@/types/azure-lifecycle";
 
 const lifecycle: AzureLifecycleContent = {
-  title: "Our Project Lifecycle",
-  introduction: "We provide coordinated support across seven stages.",
+  title: "How we take a project from idea to handover",
+  introduction: "Each stage gives you the information and coordination needed for the next decision.",
   stages: [
     {
       title: "Concept & Opportunity Identification",
@@ -33,17 +33,6 @@ const lifecycle: AzureLifecycleContent = {
       description: "Complete testing, commissioning, statutory paperwork and handover.",
     },
   ],
-  conclusion: "One coordinated team. One integrated project strategy. Complete lifecycle support",
-  contact: {
-    title: "Let’s Turn Your Vision Into Reality.",
-    description: "Tell us about your site, development idea or investment proposal.",
-    image: {
-      src: "/media/latitude/contact-exterior.webp",
-      alt: "Evening rendering of the commercial frontage at Latitude Wayanad",
-      width: 1350,
-      height: 1350,
-    },
-  },
 };
 
 export function getAzureLifecycle(): AzureLifecycleContent {

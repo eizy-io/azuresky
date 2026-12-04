@@ -1,0 +1,67 @@
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  min-width: 0;
+  gap: 0.45rem;
+  color: #12202a;
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.optional {
+  color: #545d5e;
+  font-weight: 400;
+}
+
+.field :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #8b918e;
+  border-radius: 4px;
+  color: #12202a;
+  background: var(--paper);
+  font: 400 1rem/1.35 var(--body-font);
+}
+
+.field select {
+  text-overflow: ellipsis;
+}
+
+.field textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+  padding-block-start: 0.25rem;
+}
+
+.help {
+  max-width: 31ch;
+  color: #545d5e;
+  font-size: 0.775rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 45rem) {
+  .identity {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

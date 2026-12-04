@@ -1,209 +1,76 @@
 .process {
-  --stage-gap: clamp(15px, 2.1vw, 30px);
-  --stage-offset: clamp(20px, 3vw, 44px);
-  padding: clamp(74px, 10vw, 146px) var(--site-gutter);
-  background: #f6f6f6;
+  --stage-ink: #1d2b24;
+  --stage-divider: #d4d3c9;
+
+  padding: clamp(4.5rem, 8vw, 8rem) var(--site-gutter) clamp(4rem, 7vw, 7rem);
+  background: #f7f6f2;
 }
 
 .processIntro {
-  margin: 0 0 clamp(34px, 5vw, 72px);
+  display: grid;
+  gap: clamp(1.1rem, 3vw, 3.5rem);
+  align-items: start;
+  margin-block-end: clamp(1.5rem, 4.8vw, 5rem);
 }
 
-.sectionTitle,
-.contactTitle {
+.sectionTitle {
+  max-width: 21ch;
   color: var(--ink);
-  font-size: clamp(1.9rem, 4vw, 2.625rem);
-  font-weight: 300;
-  line-height: 1.18;
+  font-size: clamp(2.25rem, 4.7vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -.04em;
   text-wrap: balance;
 }
 
 .processIntro p {
-  margin-block-start: 0.6rem;
-  font-size: clamp(0.875rem, 1.4vw, 1.2rem);
-  line-height: 1.45;
-}
-
-.stageGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--stage-gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  max-width: 30ch;
+  color: #3e4640;
+  font-size: clamp(.95rem, 1.2vw, 1.12rem);
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .stage {
   display: grid;
-  grid-template-rows: minmax(10.5rem, 1fr) minmax(5.25rem, auto);
+  grid-template-rows: auto 1fr;
+  align-content: start;
+  gap: clamp(1.15rem, 1.9vw, 1.8rem);
   min-width: 0;
-  min-height: clamp(16rem, 35svh, 23rem);
-  background: var(--paper);
+  padding: clamp(1.1rem, 2vw, 1.8rem) clamp(1rem, 2.1vw, 2rem) clamp(1.65rem, 3vw, 2.9rem);
+  border-inline-start: 1px solid var(--stage-divider);
 }
 
-.stage:nth-child(even) {
-  translate: 0 var(--stage-offset);
-}
-
-.stageFigure {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
-  padding: clamp(13px, 1.45vw, 21px);
+.stageIcon {
+  display: block;
+  width: clamp(4rem, 6vw, 5.9rem);
+  height: auto;
+  color: #374b3c;
 }
 
 .stageTitle {
-  color: var(--body-ink);
-  font-size: clamp(0.875rem, 1.22vw, 1.1rem);
-  font-weight: 400;
-  line-height: 1.35;
-  text-wrap: balance;
+  margin-block-end: .55rem;
+  color: var(--stage-ink);
+  font-size: clamp(1.05rem, 1.4vw, 1.37rem);
+  font-weight: 475;
+  line-height: 1.25;
+  text-wrap: pretty;
 }
 
-.stageNumber {
-  align-self: center;
-  justify-self: center;
-  color: var(--ink);
-  font-size: clamp(4.25rem, 9vw, 6.5625rem);
-  font-weight: 300;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
+.stageCopy p {
+  max-width: 30ch;
+  color: #4c554b;
+  font-size: clamp(.875rem, 1vw, .95rem);
+  line-height: 1.58;
+  text-wrap: pretty;
 }
 
-.stageDescription {
-  display: flex;
-  align-items: center;
-  padding: 1rem 11%;
-  border-top: 1px solid var(--ink);
-  color: #525252;
-  font-size: clamp(0.875rem, 1.25vw, 1.07rem);
-  line-height: 1.42;
-}
-
-.conclusion {
-  max-width: 46rem;
-  margin-block-start: clamp(2rem, 5vw, 4.5rem);
-  color: var(--ink);
-  font-size: clamp(1.3rem, 2.7vw, 2.125rem);
-  line-height: 1.26;
-  text-wrap: balance;
-}
-
-.contact {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: stretch;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  padding: clamp(68px, 10vw, 142px) var(--site-gutter);
-  color: var(--ink);
-  background: var(--paper);
-}
-
-.contactCopy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-}
-
-.contactTitle {
-  max-width: 16ch;
-  font-size: clamp(2.125rem, 4.2vw, 3.65rem);
-}
-
-.contactCopy p {
-  max-width: 39ch;
-  margin-block-start: clamp(0.875rem, 2.5vw, 2.125rem);
-  color: var(--body-ink);
-  font-size: clamp(0.95rem, 1.37vw, 1.2rem);
-  line-height: 1.55;
-}
-
-.contactLink {
-  display: inline-flex;
-  min-height: 50px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.1rem;
-  margin-block-start: clamp(1.25rem, 3vw, 2.5rem);
-  padding: 0.75rem 1.2rem;
-  border: 1px solid var(--ink);
-  border-radius: 4px;
-  background: #12202a;
-  color: var(--paper);
-  font-size: 0.875rem;
-  line-height: 1.2;
-  text-decoration: none;
-  transition: background-color 250ms var(--motion-ease), color 250ms var(--motion-ease);
-}
-
-.contactLink:is(:hover, :focus-visible) {
-  background: var(--paper);
-  color: var(--ink);
-}
-
-.arrow {
-  position: relative;
-  width: 0.75rem;
-  height: 0.75rem;
-  border-top: 1px solid;
-  border-right: 1px solid;
-}
-
-.arrow::after {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 1rem;
-  height: 1px;
-  background: currentColor;
-  content: "";
-  transform: rotate(-45deg);
-  transform-origin: right center;
-}
-
-.contactImage {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-height: clamp(21rem, 42vw, 39rem);
-  aspect-ratio: 1 / 1;
-  border-radius: 4px;
-  object-fit: cover;
-  object-position: center;
-}
-
-@media (max-width: 767px) {
-  .stageGrid {
-    grid-template-columns: minmax(0, 1fr);
+@media (min-width: 46rem) {
+  .processIntro {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, .65fr);
   }
 
-  .stage {
-    grid-template-rows: minmax(8.25rem, 1fr) auto;
-    min-height: 13.5rem;
-  }
-
-  .stage:nth-child(even) {
-    translate: none;
-  }
-
-  .stageDescription {
-    min-height: 4.5rem;
-    padding-inline: 6%;
-  }
-
-  .contact {
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(2rem, 7vw, 3rem);
-  }
-
-  .contactImage {
-    min-height: 0;
-    aspect-ratio: 16 / 11;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contactLink {
-    transition: none;
+  .processIntro p {
+    padding-block-start: .35rem;
   }
 }

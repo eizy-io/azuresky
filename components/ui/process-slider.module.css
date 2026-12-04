@@ -1,0 +1,91 @@
+.controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: .55rem;
+  margin-block-end: .85rem;
+}
+
+.controls button {
+  display: grid;
+  inline-size: 48px;
+  block-size: 48px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #596258;
+  border-radius: 50%;
+  color: var(--stage-ink);
+  background: transparent;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.controls button[aria-disabled="true"] {
+  border-color: var(--stage-divider);
+  color: #6b7066;
+  cursor: default;
+}
+
+.controls button[aria-disabled="false"]:is(:hover, :active) {
+  border-color: var(--stage-ink);
+  color: #fff;
+  background: var(--stage-ink);
+}
+
+.controls svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.track {
+  --stage-width: 83%;
+
+  display: grid;
+  grid-auto-columns: var(--stage-width);
+  grid-auto-flow: column;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--stage-divider);
+  list-style: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track > li {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 37rem) {
+  .track {
+    --stage-width: 46%;
+  }
+}
+
+@media (min-width: 57rem) {
+  .track {
+    --stage-width: 32%;
+  }
+}
+
+@media (min-width: 72rem) {
+  .track {
+    --stage-width: 25%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .controls button {
+    transition: background-color .2s var(--motion-ease), border-color .2s var(--motion-ease), color .2s var(--motion-ease);
+  }
+}
+
+@media (scripting: none) {
+  .controls {
+    display: none;
+  }
+}

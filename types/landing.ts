@@ -10,26 +10,32 @@ export interface NavigationLink {
   href: string;
 }
 
+export interface AzureSiteContent {
+  logo: LandingImage;
+  brand: string;
+  links: readonly NavigationLink[];
+  address: string;
+  footerBackdrop: LandingImage;
+}
+
 export interface HeroSlide {
   title: string;
   image: LandingImage;
   href: string;
 }
 
+export interface HeroVideoSources {
+  desktop: string;
+  mobile: string;
+}
+
 export interface LandingContent {
-  navigation: {
-    logo: LandingImage;
-    brand: string;
-    links: readonly NavigationLink[];
-  };
-  footer: {
-    address: string;
-  };
   hero: {
     headline: readonly string[];
     tagline: string;
     background: LandingImage;
     mobileBackground: LandingImage;
+    video: HeroVideoSources;
     slides: readonly [HeroSlide, ...HeroSlide[]];
   };
   company: {
@@ -37,6 +43,5 @@ export interface LandingContent {
     subheading: string;
     overview: string;
     image: LandingImage;
-    gallery: readonly [LandingImage, LandingImage];
   };
 }

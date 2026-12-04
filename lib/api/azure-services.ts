@@ -1,6 +1,12 @@
-import type { AzureServicesContent } from "@/types/azure-services";
+import type { AzureService, AzureServicesContent } from "@/types/azure-services";
 
-const azureServices: AzureServicesContent = {
+type ServiceContent = Omit<AzureService, "image"> & { readonly imageAlt: string };
+
+const serviceCatalog: Omit<AzureServicesContent, "services"> & {
+  readonly services: readonly ServiceContent[];
+} = {
+  title: "Our services",
+  introduction: "Get support at a single stage or work with one team from the first feasibility study through construction and handover.",
   expertise: [
     {
       label: "Project Consultancy & Development",
@@ -32,15 +38,16 @@ const azureServices: AzureServicesContent = {
     },
   ],
   image: {
-    src: "/media/latitude/clubhouse.webp",
-    alt: "Exterior rendering of the Latitude Wayanad clubhouse",
-    width: 1440,
-    height: 1278,
+    src: "/media/latitude/construction.webp",
+    alt: "Concrete columns and reinforced slabs on a construction site",
+    width: 1620,
+    height: 912,
   },
   services: [
     {
       id: "project-consultancy",
       title: "Project Consultancy & Development",
+      imageAlt: "Planners reading a contour survey on a sloping site",
       scope: [
         "Project concept development and strategic planning",
         "End-to-end project consultancy",
@@ -60,6 +67,7 @@ const azureServices: AzureServicesContent = {
     {
       id: "legal-coordination",
       title: "Legal Consultancy & Documentation Coordination",
+      imageAlt: "Hands comparing a land survey with property deed files",
       scope: [
         "Land title verification coordination",
         "Land ownership and due diligence",
@@ -83,6 +91,7 @@ const azureServices: AzureServicesContent = {
     {
       id: "architecture-design",
       title: "Architecture & Design",
+      imageAlt: "An architect adjusting a veranda study model",
       scope: [
         "Architectural concept and master planning",
         "Site planning and development layouts",
@@ -105,6 +114,7 @@ const azureServices: AzureServicesContent = {
     {
       id: "technical-consultancy",
       title: "Engineering & Technical Consultancy",
+      imageAlt: "A total station taking measurements under a concrete span",
       scope: [
         "Civil engineering consultancy",
         "Structural engineering",
@@ -127,6 +137,7 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "government-approvals",
+      imageAlt: "A site plan being submitted at a permit counter",
       title: "Government Approvals & Permissions",
       scope: [
         "Land-use conversion coordination",
@@ -150,6 +161,7 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "project-management",
+      imageAlt: "A crew reviewing the slab layout before a concrete pour",
       title: "Project Management & Execution",
       scope: [
         "End-to-end project management",
@@ -173,6 +185,7 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "construction-infrastructure",
+      imageAlt: "An excavator placing gravel in a utility trench",
       title: "Construction & Infrastructure",
       scope: [
         "Residential building construction",
@@ -194,6 +207,7 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "investment-structuring",
+      imageAlt: "A finance planner comparing project cost sheets",
       title: "Financial Consultancy & Investment Structuring",
       scope: [
         "Project financial modelling",
@@ -215,6 +229,7 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "institutional-projects",
+      imageAlt: "Two people assessing a school veranda for refurbishment",
       title: "Tender, Government & Institutional Projects",
       scope: [
         "Government project identification",
@@ -233,6 +248,7 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "project-documentation",
+      imageAlt: "A document controller sorting drawing revisions into a plan rack",
       title: "Documentation & Back-Office Project Support",
       scope: [
         "Complete project documentation",
@@ -256,6 +272,7 @@ const azureServices: AzureServicesContent = {
     },
     {
       id: "specialised-consultancy",
+      imageAlt: "Field specialists inspecting a stone drainage channel",
       title: "Specialised Sector Consultancy",
       scope: [
         "AI infrastructure and data centres",
@@ -274,6 +291,19 @@ const azureServices: AzureServicesContent = {
       ],
     },
   ],
+};
+
+const azureServices: AzureServicesContent = {
+  ...serviceCatalog,
+  services: serviceCatalog.services.map(({ imageAlt, ...service }) => ({
+    ...service,
+    image: {
+      src: `/media/services/${service.id}.webp`,
+      alt: imageAlt,
+      width: 720,
+      height: 1080,
+    },
+  })),
 };
 
 export function getAzureServices(): AzureServicesContent {

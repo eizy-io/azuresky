@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, TouchEvent } from "react";
+import { ActionLink } from "@/components/ui/action";
 import type { HeroSlide } from "@/types/landing";
 import styles from "./hero-carousel.module.css";
 
@@ -123,9 +124,7 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
           >
             <div className={styles.copy} data-slide-copy>
               <h2>{title}</h2>
-              <a className={styles.readMore} href={href} aria-label={"Read more: " + title}>
-                <span>Read more</span>
-              </a>
+              <ActionLink href={href} aria-label={"Read more: " + title}>Read more</ActionLink>
             </div>
             <div className={styles.media}>
               <div className={styles.picture} data-slide-picture>
@@ -136,9 +135,14 @@ export function HeroCarousel({ slides }: { slides: readonly HeroSlide[] }) {
                     sizes="(max-width: 479px) 86vw, (max-width: 991px) 43vw, 37vw"
                   />
                 )}
-                <a className={styles.pictureLink} href={href} aria-label={"Explore: " + title}>
-                  <Arrow />
-                </a>
+                <ActionLink
+                  className={styles.pictureLink}
+                  href={href}
+                  tone="light"
+                  direction="up-right"
+                  iconOnly
+                  aria-label={"Explore: " + title}
+                />
               </div>
             </div>
           </article>

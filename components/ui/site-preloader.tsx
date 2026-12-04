@@ -4,9 +4,9 @@ import { useEffect, useState } from "react";
 import { PreloaderArtwork } from "./preloader-artwork";
 import styles from "./site-preloader.module.css";
 
-const introDuration = 440;
-const maximumWait = 1_050;
-const revealDuration = 680;
+const introDuration = 240;
+const maximumWait = 560;
+const revealDuration = 490;
 
 export function SitePreloader() {
   const [phase, setPhase] = useState<"loading" | "revealing" | "complete">("loading");

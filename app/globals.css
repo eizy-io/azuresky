@@ -6,14 +6,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: Montserrat;
-  src: url("/media/montserrat-latin-700.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
 :root {
   color-scheme: light;
   --paper: #fff;
@@ -21,7 +13,6 @@
   --body-ink: #333;
   --accent: #efdcb5;
   --body-font: Sora, Arial, sans-serif;
-  --label-font: Montserrat, Arial, sans-serif;
   --motion-ease: cubic-bezier(.165, .84, .44, 1);
   --site-gutter: 5%;
   --site-content-width: calc(100% - 2 * var(--site-gutter));
@@ -38,6 +29,10 @@ html {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+
+  html[data-azure-ready="true"] [data-motion-entry] {
+    animation: title-enter 1.1s cubic-bezier(.16, 1, .3, 1) both;
   }
 }
 
@@ -86,4 +81,16 @@ button {
 ::selection {
   color: var(--ink);
   background: var(--accent);
+}
+
+@keyframes title-enter {
+  from {
+    opacity: .2;
+    transform: translateY(1.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

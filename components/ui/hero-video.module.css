@@ -1,0 +1,53 @@
+.video {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s var(--motion-ease);
+}
+
+.video[data-frame="true"] {
+  opacity: 1;
+}
+
+.control {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: min(calc(60svh - 44px), 30rem);
+  inset-inline-end: var(--site-gutter);
+  display: grid;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 50%;
+  color: var(--paper);
+  background: rgb(11 24 25 / 75%);
+  cursor: pointer;
+}
+
+.control svg {
+  width: 20px;
+  height: 20px;
+}
+
+.control:hover {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.control:focus-visible {
+  outline-color: var(--paper);
+}
+
+@media (max-width: 767px), (max-height: 560px) {
+  .control {
+    inset-block-start: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (prefers-reduced-data: reduce) {
+  .video,
+  .control {
+    display: none;
+  }
+}

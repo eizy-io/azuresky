@@ -1,76 +1,53 @@
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
+import Link from "next/link";
+import { ActionLink } from "@/components/ui/action";
 import backdropStyles from "@/components/ui/forest-backdrop.module.css";
-import type { LandingContent, LandingImage } from "@/types/landing";
+import type { AzureContactDetails } from "@/types/azure-enquiry";
+import type { AzureSiteContent } from "@/types/landing";
 import styles from "./azure-footer.module.css";
 
 export function AzureFooter({
-  content,
+  logo,
+  brand,
+  links,
   address,
-  background,
-  mobileBackground,
   footerBackdrop,
-}: {
-  readonly content: LandingContent["navigation"];
-  readonly address: string;
-  readonly background: LandingImage;
-  readonly mobileBackground: LandingImage;
-  readonly footerBackdrop: LandingImage;
-}) {
-  const { props: mobile } = getImageProps({ ...mobileBackground, alt: "", sizes: "100vw" });
-
+  contact,
+}: Readonly<AzureSiteContent & { contact: AzureContactDetails }>) {
   return (
-    <div className={styles.closing} data-footer-reveal>
-      <section className={styles.invitation} aria-labelledby="footer-invitation-title">
-        <div className={styles.panel} data-footer-panel>
-          <picture className={styles.artwork}>
-            <source media="(max-width: 600px)" srcSet={mobile.srcSet} sizes={mobile.sizes} />
-            <Image {...background} alt="" sizes="100vw" />
-          </picture>
-          <div className={styles.invitationCopy}>
-            <h2 id="footer-invitation-title">Let’s build your next project.</h2>
-            <a href="#contact" className={styles.start}>
-              Contact us <span className={styles.arrow} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <footer id="footer" className={`${styles.footer} ${backdropStyles.surface}`}>
+    <footer id="footer" className={styles.footer} data-footer-reveal>
+      <div className={backdropStyles.surface} data-footer-frame>
         <Image {...footerBackdrop} alt="" className={backdropStyles.image} sizes="100vw" />
-        <div className={styles.inner} data-footer-inner>
+        <div className={styles.inner}>
           <div className={styles.details}>
-            <a href="#home" className={styles.brand} aria-label={content.brand + " home"}>
-              <Image
-                src={content.logo.src}
-                alt=""
-                width={content.logo.width}
-                height={content.logo.height}
-                sizes="(max-width: 680px) 29px, 42px"
-              />
-              <span>{content.brand}</span>
-            </a>
+            <Link href="/" className={styles.brand} aria-label={`${brand} home`}>
+              <Image {...logo} alt="" sizes="(max-width: 680px) 29px, 42px" />
+              <span>{brand}</span>
+            </Link>
             <nav className={styles.navigation} aria-labelledby="footer-navigation-title">
               <h2 className={styles.label} id="footer-navigation-title">Explore</h2>
               <ul>
-                {content.links.map(({ label, href }) => (
-                  <li key={href}><a href={href}>{label}</a></li>
+                {links.map(({ label, href }) => (
+                  <li key={href}><Link href={href}>{label}</Link></li>
                 ))}
               </ul>
             </nav>
-            <div className={styles.addressBlock}>
-              <h2 className={styles.label}>Find us</h2>
-              <address className={styles.address}>{address}</address>
+            <div>
+              <h2 className={styles.label}>Contact</h2>
+              <address className={styles.address}>
+                <span>{address}</span>
+                <a href={contact.phoneHref}>{contact.phone}</a>
+                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+              </address>
             </div>
           </div>
 
           <div className={styles.bottom}>
-            <small>© {content.brand}</small>
-            <a href="#home" className={styles.backToTop}>
-              Back to top <span className={styles.up} aria-hidden="true" />
-            </a>
+            <small>© {brand}</small>
+            <ActionLink href="#top" tone="light" direction="up">Back to top</ActionLink>
           </div>
         </div>
-      </footer>
-    </div>
+      </div>
+    </footer>
   );
 }

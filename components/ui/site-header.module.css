@@ -70,13 +70,19 @@
 }
 
 .desktopNav a:is(:hover, :focus-visible),
-.mobileNav a:is(:hover, :focus-visible) {
+.mobileNav a:is(:hover, :focus-visible),
+.desktopNav a[aria-current="page"],
+.mobileNav a[aria-current="page"] {
   text-decoration: underline;
   text-underline-offset: .24em;
 }
 
 .mobileMenu {
   display: none;
+}
+
+.header[data-on-hero="true"] :focus-visible {
+  outline-color: var(--accent);
 }
 
 @media (max-width: 991px) {
@@ -120,6 +126,8 @@
     top: 100%;
     right: 0;
     left: 0;
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
     text-align: center;
   }
 }

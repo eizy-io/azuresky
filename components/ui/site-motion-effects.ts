@@ -1,7 +1,9 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitText } from "gsap/SplitText";
 
 const motionSelectors = [
+  "[data-motion-text]",
   "[data-motion-reveal]",
   "[data-motion-stagger]",
   "[data-motion-parallax]",
@@ -11,6 +13,41 @@ const motionSelectors = [
   "[data-motion-disclosure]",
   "[data-footer-reveal]",
 ].join(", ");
+
+function revealTextOnScroll(heading: HTMLElement) {
+  if (heading.getBoundingClientRect().top <= window.innerHeight * 0.94) return;
+
+  let split: SplitText | undefined;
+  const trigger = ScrollTrigger.create({
+    trigger: heading,
+    start: "top 96%",
+    once: true,
+    onEnter() {
+      split = SplitText.create(heading, {
+        type: "lines",
+        tag: "span",
+        mask: "lines",
+        linesClass: "text-reveal-line",
+        autoSplit: true,
+        onSplit(lines) {
+          return gsap.from(lines.lines, {
+            yPercent: 90,
+            opacity: 0,
+            duration: 1.15,
+            stagger: 0.085,
+            ease: "power3.out",
+            onComplete: () => lines.revert(),
+          });
+        },
+      });
+    },
+  });
+
+  return () => {
+    trigger.kill();
+    split?.revert();
+  };
+}
 
 function revealOnScroll(elements: HTMLElement[], context: gsap.Context) {
   const belowViewport = elements.filter(
@@ -157,32 +194,35 @@ function animateDisclosure(details: HTMLDetailsElement, context: gsap.Context) {
   return () => details.removeEventListener("toggle", handleToggle);
 }
 
-function uncoverFooter(closing: HTMLElement) {
-  const footer = closing.querySelector("footer");
-  const panel = closing.querySelector("[data-footer-panel]");
-  const inner = closing.querySelector("[data-footer-inner]");
-  if (!footer || !panel || !inner) return;
+function uncoverFooter(footer: HTMLElement) {
+  const frame = footer.querySelector("[data-footer-frame]");
+  if (!frame) return;
 
-  const edgeInset = () => window.innerWidth <= 680
-    ? "inset(0% 2.1% 0% 2.1% round 0px 0px 4px 4px)"
-    : "inset(0% 1.55% 0% 1.55% round 0px 0px 9px 9px)";
+  function revealDistance() {
+    const { bottom, height } = footer.getBoundingClientRect();
+    const availableScroll = bottom + window.scrollY - window.innerHeight;
+    const headerHeight = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
 
-  gsap.timeline({
-    defaults: { duration: 1, ease: "none" },
+    // Finish uncovering tall footers before their first content can scroll behind the header.
+    return Math.max(0, Math.min(height, availableScroll, window.innerHeight - headerHeight));
+  }
+
+  gsap.fromTo(frame, { y: () => -revealDistance() }, {
+    y: 0,
+    ease: "none",
     scrollTrigger: {
       trigger: footer,
       start: "clamp(top bottom)",
-      end: "max",
-      scrub: 0.65,
+      end: () => `+=${revealDistance()}`,
+      scrub: true,
       invalidateOnRefresh: true,
     },
-  })
-    .fromTo(panel, { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0px 0px)" }, { clipPath: edgeInset }, 0)
-    .fromTo(inner, { y: () => -Math.min(116, window.innerWidth * 0.08), opacity: 0.28 }, { y: 0, opacity: 1 }, 0);
+  });
 }
 
 function registerElement(element: HTMLElement) {
   return gsap.context((context) => {
+    if (element.hasAttribute("data-motion-text")) return revealTextOnScroll(element);
     if (element.hasAttribute("data-motion-reveal")) revealOnScroll([element], context);
     if (element.hasAttribute("data-motion-stagger")) {
       const children = Array.from(element.children).filter((child): child is HTMLElement => child instanceof HTMLElement);
@@ -204,7 +244,7 @@ function containsMotionTarget(node: Node) {
 }
 
 export function startScrollEffects() {
-  gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger, SplitText);
 
   const motion = new Map<HTMLElement, gsap.Context>();
   let frame = 0;

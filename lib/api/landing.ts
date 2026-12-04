@@ -1,84 +1,59 @@
 import type { LandingContent } from "@/types/landing";
-import { technixItParkImage } from "./azure-portfolio";
 
 const landingContent: LandingContent = {
-  navigation: {
-    logo: {
-      src: "/media/azure-sky-mark.png",
-      alt: "",
-      width: 98,
-      height: 200,
-    },
-    brand: "Azure Sky Developers",
-    links: [
-      { label: "Home", href: "#home" },
-      { label: "About", href: "#about" },
-      { label: "Latitude", href: "#latitude" },
-      { label: "Services", href: "#services" },
-      { label: "Process", href: "#process" },
-      { label: "Contact", href: "#contact" },
-    ],
-  },
-  footer: {
-    address: "Kartikulam Road, Mananthavady, Wayanad, Kerala 670645, India.",
-  },
   hero: {
     headline: ["Complete Project", "Consultancy &", "Development Solutions"],
-    tagline: "From Vision to Execution. One Partner for Every Stage.",
+    tagline: "From feasibility and approvals to construction and handover.",
     background: {
       src: "/media/latitude/hero-project.webp",
-      alt: "Aerial rendering of Latitude Wayanad’s apartments and homes surrounded by forest",
+      alt: "Aerial architectural rendering of a development surrounded by forest",
       width: 2400,
       height: 1392,
     },
     mobileBackground: {
       src: "/media/latitude/hero-project-mobile.webp",
-      alt: "Aerial rendering of Latitude Wayanad’s apartments and homes surrounded by forest",
+      alt: "Aerial architectural rendering of a development surrounded by forest",
       width: 1320,
       height: 2175,
     },
+    // Illustrative sequence of multiple sites using Pexels clips 31740440, 13921034 and 40807461.
+    video: {
+      desktop: "/media/hero-construction-progression.mp4",
+      mobile: "/media/hero-construction-progression-mobile.mp4",
+    },
     slides: [
       {
-        title: "Your Complete Partner for Projects, Infrastructure, Architecture, Construction & Development.",
+        title: "One team for planning, architecture, engineering and construction.",
         image: {
-          src: "/media/latitude/hero-villas.webp",
-          alt: "Rendering of a Latitude Wayanad villa frontage at dusk",
-          width: 2160,
-          height: 1100,
+          src: "/media/project-planning.webp",
+          alt: "Hands reviewing an architectural plan on a worktable",
+          width: 1400,
+          height: 584,
         },
-        href: "#about",
+        href: "/about",
       },
       {
-        title: "One coordinated team. One integrated project strategy.",
-        image: technixItParkImage,
-        href: "#process",
+        title: "Make design and construction decisions together.",
+        image: {
+          src: "/media/design-coordination.webp",
+          alt: "An architectural study model beside timber and concrete samples",
+          width: 1400,
+          height: 584,
+        },
+        href: "#services",
       },
     ],
   },
   company: {
-    heading: "We Build More Than Projects. We Build Possibilities.",
-    subheading: "We guide real estate and infrastructure projects from feasibility to construction.",
-    overview: "Our team brings together planning, design, engineering, approvals and delivery.",
+    heading: "One team for real estate and infrastructure development.",
+    subheading: "Azure Sky Developers helps landowners, developers and investors turn a site or an idea into a viable project.",
+    overview: "We coordinate feasibility, planning, architecture, engineering, approvals and construction, from the first site assessment through handover.",
     image: {
       src: "/media/latitude/about-interior.webp",
-      alt: "Covered terrace with timber seating overlooking woodland at Latitude Wayanad",
+      alt: "Covered timber terrace overlooking a wooded hillside",
       width: 1050,
       height: 1460,
     },
-    gallery: [
-      {
-        src: "/media/latitude/gallery-villa.webp",
-        alt: "Latitude Wayanad villa frontage with timber screens and private entrances",
-        width: 1440,
-        height: 1440,
-      },
-      {
-        src: "/media/latitude/gallery-clubhouse.webp",
-        alt: "Latitude Wayanad clubhouse exterior with timber and glass details",
-        width: 1440,
-        height: 1440,
-      },
-    ],
   },
 };
 

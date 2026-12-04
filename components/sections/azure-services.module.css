@@ -1,15 +1,3 @@
-.expertise {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1rem, 6vw, 6rem);
-  padding: clamp(4rem, 9vw, 10rem) var(--site-gutter);
-}
-
-.expertiseCopy {
-  min-width: 0;
-}
-
 .title {
   color: var(--ink);
   font-size: clamp(2rem, 3.45vw, 3.25rem);
@@ -19,89 +7,29 @@
   text-wrap: balance;
 }
 
-.expertiseLinks {
-  margin: clamp(1.25rem, 4vw, 3rem) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.expertiseLinks li {
-  border-top: 1px solid #dedede;
-}
-
-.expertiseLinks li:last-child {
-  border-bottom: 1px solid #dedede;
-}
-
-.expertiseLinks a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  min-height: 3.25rem;
-  gap: 1rem;
-  padding: .65rem .625rem .65rem 0;
-  color: var(--ink);
-  font-size: clamp(.9rem, 1.17vw, 1.0625rem);
-  line-height: 1.35;
-  text-decoration: none;
-  text-underline-offset: .19em;
-}
-
-.expertiseLinks a:is(:hover, :focus-visible) {
-  text-decoration: underline;
-}
-
-.arrow {
-  position: relative;
-  display: block;
-  width: .62rem;
-  height: .62rem;
-  border-top: 1px solid currentColor;
-  border-right: 1px solid currentColor;
-  transform: translateX(-.125rem);
-}
-
-.arrow::before {
-  position: absolute;
-  top: -.05rem;
-  right: -.045rem;
-  width: .83rem;
-  height: 1px;
-  background: currentColor;
-  content: "";
-  transform: rotate(-45deg);
-  transform-origin: right center;
-}
-
-.expertiseImage {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1.08;
-  border-radius: 4px;
-  object-fit: cover;
-  object-position: center;
-}
-
 .directory {
-  display: grid;
-  grid-template-columns: minmax(12rem, .52fr) minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(2rem, 7vw, 8rem);
-  padding: clamp(3.75rem, 8vw, 8rem) var(--site-gutter);
-  background-color: #f6f6f6;
-  color: var(--ink);
-}
-
-.entries {
   --row-padding: clamp(.625rem, 1.3vw, 1.25rem);
 
-  min-width: 0;
-  border-top: 1px solid #d3d3d3;
+  padding: clamp(3.75rem, 8vw, 8rem) var(--site-gutter);
+  background-color: #f4f3ef;
+  color: var(--ink);
+}
+
+.intro p {
+  max-width: 42ch;
+  margin-block-start: .85rem;
+  color: var(--body-ink);
+  font-size: clamp(.95rem, 1.2vw, 1.1rem);
+  line-height: 1.6;
 }
 
 .service {
   border-bottom: 1px solid #d3d3d3;
+}
+
+.panel {
+  min-block-size: 0;
+  overflow: clip;
 }
 
 .summary {
@@ -123,7 +51,11 @@
 }
 
 .summary:is(:hover, :focus-visible) {
-  background-color: #ececec;
+  background-color: #e9e7df;
+}
+
+.summary:focus-visible {
+  outline-offset: -2px;
 }
 
 .icon {
@@ -150,7 +82,6 @@
 }
 
 .scope {
-  scroll-margin-top: clamp(4.75rem, 6.25vw, 6rem);
   padding: .125rem var(--row-padding) 1.75rem;
   color: #393939;
   font-size: clamp(.875rem, 1.2vw, 1rem);
@@ -177,28 +108,50 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  @supports selector(details::details-content) {
+    .service {
+      --disclosure-duration: 460ms;
+    }
+
+    .service::details-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      overflow: clip;
+      content-visibility: visible;
+      transition: grid-template-rows var(--disclosure-duration) var(--motion-ease);
+    }
+
+    .service[open]::details-content {
+      grid-template-rows: 1fr;
+    }
+
+    .panel {
+      visibility: hidden;
+      transition: visibility var(--disclosure-duration);
+    }
+
+    .service[open] .panel {
+      visibility: visible;
+    }
+
+    .scope {
+      opacity: 0;
+      transform: translateY(-.35rem);
+      transition: opacity 260ms ease, transform var(--disclosure-duration) var(--motion-ease);
+    }
+
+    .service[open] .scope {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
   .summary {
     transition: background-color 160ms ease;
   }
 
   .icon::after {
     transition: transform 220ms var(--motion-ease, ease);
-  }
-}
-
-@media (max-width: 900px) {
-  .directory {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 767px) {
-  .expertise {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .expertiseImage {
-    aspect-ratio: 1.42;
   }
 }
 

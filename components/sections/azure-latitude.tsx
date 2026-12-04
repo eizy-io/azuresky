@@ -1,4 +1,5 @@
 import Image, { getImageProps } from "next/image";
+import { ActionLink } from "@/components/ui/action";
 import backdropStyles from "@/components/ui/forest-backdrop.module.css";
 import { LatitudeRouteMap } from "@/components/ui/latitude-route-map";
 import type { AzureLatitudeContent } from "@/types/azure-latitude";
@@ -15,16 +16,16 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
     <section className={styles.project} id="latitude" aria-labelledby="latitude-title">
       <div className={styles.wrap}>
         <header className={styles.intro}>
-          <div data-motion-reveal>
+          <div>
             <p className={styles.place}>{place}</p>
-            <h2 className={styles.title} id="latitude-title">{title}</h2>
+            <h2 className={styles.title} id="latitude-title" data-motion-text>{title}</h2>
           </div>
           <div className={styles.introCopy} data-motion-reveal>
             <p>{overview}</p>
             <nav className={styles.quickLinks} aria-label="Latitude project sections">
-              <a href="#latitude-floor-plans">Floor plans</a>
-              <a href="#latitude-amenities">Amenities</a>
-              <a href="#latitude-location">Location</a>
+              <ActionLink href="#latitude-floor-plans">Floor plans</ActionLink>
+              <ActionLink href="#latitude-amenities">Amenities</ActionLink>
+              <ActionLink href="#latitude-location">Location</ActionLink>
             </nav>
           </div>
         </header>
@@ -65,9 +66,7 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
               <Image {...images.masterPlan} alt={images.masterPlan.alt} sizes={halfWidth} />
               <figcaption className={styles.planCaption}>
                 <span>Master plan</span>
-                <a className={styles.textLink} href={images.masterPlan.src}>
-                  Open full-size master plan<span aria-hidden="true">↗</span>
-                </a>
+                <ActionLink href={images.masterPlan.src} direction="up-right">Open full-size master plan</ActionLink>
               </figcaption>
             </figure>
 
@@ -82,9 +81,14 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
                   <div className={styles.planBody} data-motion-details>
                     <p className={styles.planArea}>Carpet area <strong>{formatArea.format(carpetSqFt)} sq&nbsp;ft</strong></p>
                     <Image {...image} alt={image.alt} sizes={halfWidth} />
-                    <a className={styles.textLink} href={image.src} aria-label={`Open full-size plan for ${label}`}>
-                      Open full-size plan<span aria-hidden="true">↗</span>
-                    </a>
+                    <ActionLink
+                      className={styles.planAction}
+                      href={image.src}
+                      aria-label={`Open full-size plan for ${label}`}
+                      direction="up-right"
+                    >
+                      Open full-size plan
+                    </ActionLink>
                   </div>
                 </details>
               ))}
@@ -175,9 +179,7 @@ export function AzureLatitude({ content }: { readonly content: AzureLatitudeCont
               <div className={styles.locationCopy} data-motion-reveal>
                 <h3 id="latitude-location-title">Location</h3>
                 <p className={styles.locationAddress}>{location.address}</p>
-                <a className={styles.directions} href={location.directionsUrl}>
-                  Get directions<span aria-hidden="true">↗</span>
-                </a>
+                <ActionLink href={location.directionsUrl} tone="dark" direction="up-right">Get directions</ActionLink>
                 <div className={styles.landmarks}>
                   <h4>Nearby landmarks</h4>
                   <ul>
